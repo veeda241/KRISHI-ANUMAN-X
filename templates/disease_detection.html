@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}Disease Detection{% endblock %}
+{% block page_title %}🌿 Plant Disease Detection{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <div class="section-title">🌿 AI-Powered Disease Detection</div>
+        <div class="section-subtitle">Upload a leaf image to detect plant diseases using deep learning CNN model</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📤</span> Upload Image</div>
+        </div>
+
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <span class="upload-icon">🍃</span>
+            <div class="upload-title">Drop leaf image here</div>
+            <div class="upload-subtitle">or click to browse files • JPG, PNG up to 16MB</div>
+            <button class="upload-btn" type="button">Choose Image</button>
+            <img class="upload-preview" id="previewImage">
+        </div>
+        <input type="file" id="fileInput" accept="image/*">
+
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <div class="loader-text">🧠 AI Engine Analyzing...</div>
+            <div class="loader-subtext">Running CNN model inference</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📋</span> How It Works</div>
+        </div>
+        <div class="alert-list">
+            <div class="alert-item info" style="opacity: 1;">
+                <span class="alert-icon">📸</span>
+                <div class="alert-content">
+                    <div class="alert-title">Step 1: Capture</div>
+                    <div class="alert-message">Take a clear photo of the affected leaf. Ensure good lighting and focus
+                        on the damaged area.</div>
+                </div>
+            </div>
+            <div class="alert-item info" style="opacity: 1;">
+                <span class="alert-icon">🧠</span>
+                <div class="alert-content">
+                    <div class="alert-title">Step 2: AI Analysis</div>
+                    <div class="alert-message">Our CNN model trained on 50,000+ images analyzes the leaf pattern to
+                        identify diseases across 39 categories.</div>
+                </div>
+            </div>
+            <div class="alert-item info" style="opacity: 1;">
+                <span class="alert-icon">📊</span>
+                <div class="alert-content">
+                    <div class="alert-title">Step 3: Diagnosis</div>
+                    <div class="alert-message">Get instant diagnosis with confidence score, severity assessment, and
+                        affected area estimation.</div>
+                </div>
+            </div>
+            <div class="alert-item success" style="opacity: 1;">
+                <span class="alert-icon">💊</span>
+                <div class="alert-content">
+                    <div class="alert-title">Step 4: Treatment</div>
+                    <div class="alert-message">Receive specific treatment recommendations, preventive measures, and
+                        supplement suggestions.</div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 20px; padding: 16px; background: var(--bg-input); border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);">
+            <div
+                style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700;">
+                Supported Crops</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                {% for crop in ['Tomato', 'Potato', 'Corn', 'Apple', 'Grape', 'Cherry', 'Peach', 'Pepper', 'Strawberry',
+                'Rice', 'Wheat', 'Soybean'] %}
+                <span
+                    style="padding: 4px 10px; background: rgba(0,230,118,0.08); border-radius: 6px; font-size: 11px; color: var(--accent-green); font-weight: 600;">{{
+                    crop }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Result -->
+<div class="ai-result" id="aiResult">
+    <div class="card" style="margin-bottom: 28px;">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🔬</span> AI Diagnosis Result</div>
+            <span class="card-badge badge-green" id="resultConfidence">--</span>
+        </div>
+
+        <div class="result-header">
+            <span class="result-icon" id="resultIcon">🌿</span>
+            <div>
+                <div class="result-title" id="resultTitle">--</div>
+                <div class="result-confidence" id="resultConfText">Confidence: --</div>
+            </div>
+        </div>
+
+        <div class="result-details">
+            <div class="result-detail-item">
+                <div class="result-detail-label">Severity</div>
+                <div class="result-detail-value" id="resultSeverity">--</div>
+            </div>
+            <div class="result-detail-item">
+                <div class="result-detail-label">Affected Area</div>
+                <div class="result-detail-value" id="resultArea">--</div>
+            </div>
+            <div class="result-detail-item">
+                <div class="result-detail-label">Detection Time</div>
+                <div class="result-detail-value" id="resultTime">--</div>
+            </div>
+        </div>
+
+        <div class="result-recommendation">
+            <h4>💊 Recommended Treatment</h4>
+            <p id="resultRecommendation">--</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const preview = document.getElementById('previewImage');
+    const loader = document.getElementById('loader');
+    const aiResult = document.getElementById('aiResult');
+
+    // Drag & Drop
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', e => {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            handleFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    function handleFile(file) {
+        // Show preview
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+
+        // Upload and analyze
+        loader.classList.add('show');
+        aiResult.classList.remove('show');
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        setTimeout(() => {
+            fetch('/api/upload-image', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    loader.classList.remove('show');
+
+                    if (data.success) {
+                        document.getElementById('resultTitle').textContent = data.prediction;
+                        document.getElementById('resultConfText').textContent = `Confidence: ${(data.confidence * 100).toFixed(1)}%`;
+                        document.getElementById('resultConfidence').textContent = `${(data.confidence * 100).toFixed(1)}%`;
+                        document.getElementById('resultSeverity').textContent = data.severity;
+                        document.getElementById('resultArea').textContent = data.affected_area;
+                        document.getElementById('resultTime').textContent = new Date().toLocaleTimeString();
+                        document.getElementById('resultRecommendation').textContent = data.recommendation;
+
+                        const icon = data.prediction.includes('Healthy') ? '✅' : '⚠️';
+                        document.getElementById('resultIcon').textContent = icon;
+
+                        aiResult.classList.add('show');
+                    }
+                })
+                .catch(err => {
+                    loader.classList.remove('show');
+                    alert('Analysis failed. Please try again.');
+                });
+        }, 2000); // Simulate processing time
+    }
+</script>
+{% endblock %}

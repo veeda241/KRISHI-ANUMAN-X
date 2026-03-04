@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgroVision AI - Intelligent Smart Agriculture Platform powered by AI, Drones & IoT Sensors">
+    <title>AgroVision AI — {% block title %}Smart Agriculture{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <div class="logo-text">
+                    <h1>AgroVision</h1>
+                    <span class="logo-subtitle">AI Platform</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-section">
+            <span class="nav-label">OVERVIEW</span>
+            <a href="/" class="nav-item {% if page == 'dashboard' %}active{% endif %}" id="nav-dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <span class="nav-label">AI ENGINE</span>
+            <a href="/disease-detection" class="nav-item {% if page == 'disease' %}active{% endif %}" id="nav-disease">
+                <span class="nav-icon">🌿</span>
+                <span class="nav-text">Disease Detection</span>
+            </a>
+            <a href="/pest-detection" class="nav-item {% if page == 'pest' %}active{% endif %}" id="nav-pest">
+                <span class="nav-icon">🐛</span>
+                <span class="nav-text">Pest Classification</span>
+            </a>
+            <a href="/field-analysis" class="nav-item {% if page == 'field' %}active{% endif %}" id="nav-field">
+                <span class="nav-icon">🛰️</span>
+                <span class="nav-text">Field Analysis</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <span class="nav-label">MONITORING</span>
+            <a href="/sensors" class="nav-item {% if page == 'sensors' %}active{% endif %}" id="nav-sensors">
+                <span class="nav-icon">📡</span>
+                <span class="nav-text">IoT Sensors</span>
+            </a>
+            <a href="/alerts" class="nav-item {% if page == 'alerts' %}active{% endif %}" id="nav-alerts">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-text">Smart Alerts</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot online"></span>
+                <span>System Online</span>
+            </div>
+            <div class="ai-status">
+                <span class="status-dot active"></span>
+                <span>AI Engine Active</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                ☰
+            </button>
+            <div class="topbar-left">
+                <h2 class="page-title">{% block page_title %}Dashboard{% endblock %}</h2>
+            </div>
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>LIVE</span>
+                </div>
+                <div class="topbar-time" id="topbarTime"></div>
+                <div class="topbar-user">
+                    <span class="user-avatar">👨‍🌾</span>
+                    <span class="user-name">Farm Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Global Scripts -->
+    <script>
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('topbarTime').textContent = now.toLocaleDateString('en-US', options);
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

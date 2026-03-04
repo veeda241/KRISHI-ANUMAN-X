@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Pest Classification{% endblock %}
+{% block page_title %}🐛 Pest Classification AI{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <div class="section-title">🐛 AI Pest Classification & Detection</div>
+        <div class="section-subtitle">Identify agricultural pests and receive targeted treatment recommendations</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📤</span> Upload Pest Image</div>
+        </div>
+
+        <div class="upload-zone" id="pestUploadZone" onclick="document.getElementById('pestFileInput').click()">
+            <span class="upload-icon">🔍</span>
+            <div class="upload-title">Upload pest or insect image</div>
+            <div class="upload-subtitle">Our AI identifies pests and classifies their lifecycle stage</div>
+            <button class="upload-btn" type="button">Choose Image</button>
+            <img class="upload-preview" id="pestPreviewImage">
+        </div>
+        <input type="file" id="pestFileInput" accept="image/*">
+
+        <div class="loader" id="pestLoader">
+            <div class="spinner"></div>
+            <div class="loader-text">🧠 Classifying Pest Species...</div>
+            <div class="loader-subtext">Analyzing morphological features</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📊</span> Detection Capabilities</div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <div
+                style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 700;">
+                Identifiable Pests</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                {% for pest in [
+                ('🦗', 'Aphids', '92%'),
+                ('🪰', 'Whitefly', '89%'),
+                ('🐛', 'Armyworm', '94%'),
+                ('🪲', 'Stem Borer', '91%'),
+                ('🦟', 'Leaf Miner', '88%'),
+                ('🐜', 'Thrips', '87%'),
+                ('🕷️', 'Spider Mite', '90%'),
+                ('🪳', 'Grasshopper', '93%')
+                ] %}
+                <div
+                    style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-input); border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);">
+                    <span style="font-size: 20px;">{{ pest[0] }}</span>
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600;">{{ pest[1] }}</div>
+                        <div style="font-size: 11px; color: var(--accent-green); font-family: var(--font-mono);">{{
+                            pest[2] }} accuracy</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="alert-item info" style="opacity: 1; margin-top: 12px;">
+            <span class="alert-icon">ℹ️</span>
+            <div class="alert-content">
+                <div class="alert-title">Integrated Pest Management</div>
+                <div class="alert-message">Our AI recommends biological controls first, chemical interventions only when
+                    necessary — reducing pesticide use by up to 40%.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pest Detection Result -->
+<div class="ai-result" id="pestResult">
+    <div class="card" style="margin-bottom: 28px;">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🔬</span> Pest Identification Result</div>
+            <span class="card-badge badge-green" id="pestConfBadge">--</span>
+        </div>
+
+        <div class="result-header">
+            <span class="result-icon">🐛</span>
+            <div>
+                <div class="result-title" id="pestName">--</div>
+                <div class="result-confidence" id="pestDescription">--</div>
+            </div>
+        </div>
+
+        <div class="result-details">
+            <div class="result-detail-item">
+                <div class="result-detail-label">Confidence</div>
+                <div class="result-detail-value" id="pestConfidence">--</div>
+            </div>
+            <div class="result-detail-item">
+                <div class="result-detail-label">Severity</div>
+                <div class="result-detail-value" id="pestSeverity">--</div>
+            </div>
+            <div class="result-detail-item">
+                <div class="result-detail-label">Lifecycle Stage</div>
+                <div class="result-detail-value" id="pestLifecycle">--</div>
+            </div>
+            <div class="result-detail-item">
+                <div class="result-detail-label">Spread Risk</div>
+                <div class="result-detail-value" id="pestSpreadRisk">--</div>
+            </div>
+        </div>
+
+        <div class="result-recommendation">
+            <h4>🛡️ Recommended Treatment</h4>
+            <p id="pestTreatment">--</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const pestFileInput = document.getElementById('pestFileInput');
+    const pestUploadZone = document.getElementById('pestUploadZone');
+    const pestPreview = document.getElementById('pestPreviewImage');
+    const pestLoader = document.getElementById('pestLoader');
+    const pestResult = document.getElementById('pestResult');
+
+    pestUploadZone.addEventListener('dragover', e => { e.preventDefault(); pestUploadZone.classList.add('dragover'); });
+    pestUploadZone.addEventListener('dragleave', () => pestUploadZone.classList.remove('dragover'));
+    pestUploadZone.addEventListener('drop', e => {
+        e.preventDefault();
+        pestUploadZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            pestFileInput.files = e.dataTransfer.files;
+            handlePestFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    pestFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handlePestFile(e.target.files[0]);
+    });
+
+    function handlePestFile(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            pestPreview.src = e.target.result;
+            pestPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+
+        pestLoader.classList.add('show');
+        pestResult.classList.remove('show');
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        setTimeout(() => {
+            fetch('/api/pest-analyze', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    pestLoader.classList.remove('show');
+
+                    if (data.success) {
+                        document.getElementById('pestName').textContent = data.pest_name;
+                        document.getElementById('pestDescription').textContent = data.description;
+                        document.getElementById('pestConfBadge').textContent = `${(data.confidence * 100).toFixed(1)}%`;
+                        document.getElementById('pestConfidence').textContent = `${(data.confidence * 100).toFixed(1)}%`;
+                        document.getElementById('pestSeverity').textContent = data.severity;
+                        document.getElementById('pestLifecycle').textContent = data.lifecycle_stage;
+                        document.getElementById('pestSpreadRisk').textContent = data.spread_risk;
+                        document.getElementById('pestTreatment').textContent = data.treatment;
+
+                        pestResult.classList.add('show');
+                    }
+                })
+                .catch(err => {
+                    pestLoader.classList.remove('show');
+                    alert('Analysis failed. Please try again.');
+                });
+        }, 2500);
+    }
+</script>
+{% endblock %}

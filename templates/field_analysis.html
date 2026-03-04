@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block title %}Field Analysis{% endblock %}
+{% block page_title %}🛰️ Vegetation & Field Analysis{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <div class="section-title">🛰️ Satellite & Drone Field Analysis</div>
+        <div class="section-subtitle">Multispectral vegetation index analysis for precision crop management</div>
+    </div>
+    <div class="section-actions">
+        <button class="btn btn-secondary" onclick="location.reload()">🔄 Refresh Data</button>
+    </div>
+</div>
+
+<!-- Index Overview Cards -->
+<div class="kpi-grid">
+    {% set avg_ndvi = field_data | map(attribute='indices') | map(attribute='NDVI') | list %}
+    <div class="kpi-card">
+        <div class="kpi-label">Avg NDVI</div>
+        <div class="kpi-value green">{{ "%.3f"|format(avg_ndvi|sum / avg_ndvi|length) }}</div>
+        <div class="kpi-trend up">Vegetation density</div>
+    </div>
+    {% set avg_gndvi = field_data | map(attribute='indices') | map(attribute='GNDVI') | list %}
+    <div class="kpi-card">
+        <div class="kpi-label">Avg GNDVI</div>
+        <div class="kpi-value blue">{{ "%.3f"|format(avg_gndvi|sum / avg_gndvi|length) }}</div>
+        <div class="kpi-trend up">Chlorophyll content</div>
+    </div>
+    {% set avg_lai = field_data | map(attribute='indices') | map(attribute='LAI') | list %}
+    <div class="kpi-card">
+        <div class="kpi-label">Avg LAI</div>
+        <div class="kpi-value cyan">{{ "%.2f"|format(avg_lai|sum / avg_lai|length) }}</div>
+        <div class="kpi-trend up">Leaf area index</div>
+    </div>
+    {% set avg_evi = field_data | map(attribute='indices') | map(attribute='EVI') | list %}
+    <div class="kpi-card">
+        <div class="kpi-label">Avg EVI</div>
+        <div class="kpi-value purple">{{ "%.3f"|format(avg_evi|sum / avg_evi|length) }}</div>
+        <div class="kpi-trend up">Enhanced vegetation</div>
+    </div>
+</div>
+
+<!-- Vegetation Index Table -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">📊</span> Vegetation Index Matrix</div>
+        <span class="card-badge badge-blue">{{ field_data|length }} ZONES</span>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="analysis-table">
+            <thead>
+                <tr>
+                    <th>Zone</th>
+                    <th>NDVI</th>
+                    <th>GNDVI</th>
+                    <th>NDRE</th>
+                    <th>LCI</th>
+                    <th>OSAVI</th>
+                    <th>EVI</th>
+                    <th>LAI</th>
+                    <th>Health Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zone in field_data %}
+                <tr>
+                    <td><strong>{{ zone.zone }}</strong></td>
+                    <td class="index-value" style="color: {{ zone.classification.color }}">{{ zone.indices.NDVI }}</td>
+                    <td class="index-value">{{ zone.indices.GNDVI }}</td>
+                    <td class="index-value">{{ zone.indices.NDRE }}</td>
+                    <td class="index-value">{{ zone.indices.LCI }}</td>
+                    <td class="index-value">{{ zone.indices.OSAVI }}</td>
+                    <td class="index-value">{{ zone.indices.EVI }}</td>
+                    <td class="index-value">{{ zone.indices.LAI }}</td>
+                    <td>
+                        <span class="health-badge"
+                            style="background: {{ zone.classification.color }}20; color: {{ zone.classification.color }};">
+                            {{ zone.classification.label }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Charts & Details -->
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📈</span> NDVI by Zone</div>
+        </div>
+        <div class="chart-container">
+            <canvas id="ndviChart"></canvas>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🌈</span> Multi-Index Comparison</div>
+        </div>
+        <div class="chart-container">
+            <canvas id="multiIndexChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Zone Recommendations -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">💡</span> AI Recommendations by Zone</div>
+    </div>
+    <div class="zone-grid">
+        {% for zone in field_data %}
+        <div class="zone-card">
+            <div class="zone-header">
+                <div class="zone-name">{{ zone.zone }}</div>
+                <div class="zone-health"
+                    style="background: {{ zone.classification.color }}20; color: {{ zone.classification.color }};">
+                    {{ zone.classification.label }}
+                </div>
+            </div>
+            <div class="zone-ndvi-bar">
+                <div class="zone-ndvi-fill"
+                    style="width: {{ (zone.indices.NDVI * 100)|int }}%; background: {{ zone.classification.color }};">
+                </div>
+            </div>
+            <ul class="rec-list">
+                {% for rec in zone.recommendations %}
+                <li class="rec-item">{{ rec }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- NDVI Legend -->
+<div class="card">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">🗂️</span> NDVI Classification Scale</div>
+    </div>
+    <div class="ndvi-legend" style="flex-wrap: wrap; gap: 8px;">
+        <div class="ndvi-legend-item" style="background: #1a237e40; color: #90caf9; padding: 12px;">-1.0 to
+            0.0<br><strong>Water/Bare Soil</strong></div>
+        <div class="ndvi-legend-item" style="background: #f4433640; color: #ef9a9a; padding: 12px;">0.0 to
+            0.15<br><strong>Sparse Vegetation</strong></div>
+        <div class="ndvi-legend-item" style="background: #ff980040; color: #ffcc80; padding: 12px;">0.15 to
+            0.30<br><strong>Moderate Stress</strong></div>
+        <div class="ndvi-legend-item" style="background: #ffeb3b40; color: #fff59d; padding: 12px;">0.30 to
+            0.45<br><strong>Moderate Health</strong></div>
+        <div class="ndvi-legend-item" style="background: #8bc34a40; color: #c5e1a5; padding: 12px;">0.45 to
+            0.60<br><strong>Good Health</strong></div>
+        <div class="ndvi-legend-item" style="background: #4caf5040; color: #a5d6a7; padding: 12px;">0.60 to
+            0.80<br><strong>Excellent</strong></div>
+        <div class="ndvi-legend-item" style="background: #1b5e2040; color: #81c784; padding: 12px;">0.80 to
+            1.0<br><strong>Very Dense</strong></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fieldData = {{ field_data | tojson }};
+
+    // NDVI Bar Chart
+    new Chart(document.getElementById('ndviChart'), {
+        type: 'bar',
+        data: {
+            labels: fieldData.map(z => z.zone),
+            datasets: [{
+                label: 'NDVI',
+                data: fieldData.map(z => z.indices.NDVI),
+                backgroundColor: fieldData.map(z => z.classification.color + '80'),
+                borderColor: fieldData.map(z => z.classification.color),
+                borderWidth: 2,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { grid: { color: 'rgba(148,163,184,0.05)' }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+                y: { grid: { color: 'rgba(148,163,184,0.05)' }, ticks: { color: '#64748b' }, min: 0, max: 1 }
+            }
+        }
+    });
+
+    // Multi-Index Radar Chart
+    new Chart(document.getElementById('multiIndexChart'), {
+        type: 'radar',
+        data: {
+            labels: ['NDVI', 'GNDVI', 'NDRE', 'LCI', 'OSAVI', 'EVI'],
+            datasets: fieldData.map((z, i) => ({
+                label: z.zone,
+                data: [z.indices.NDVI, z.indices.GNDVI, z.indices.NDRE, z.indices.LCI, z.indices.OSAVI, z.indices.EVI],
+                borderColor: ['#00e676', '#448aff', '#ff9100', '#7c4dff', '#00e5ff'][i],
+                backgroundColor: ['#00e67620', '#448aff20', '#ff910020', '#7c4dff20', '#00e5ff20'][i],
+                borderWidth: 2,
+                pointRadius: 3
+            }))
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 10, padding: 12 } }
+            },
+            scales: {
+                r: {
+                    grid: { color: 'rgba(148,163,184,0.1)' },
+                    ticks: { color: '#64748b', backdropColor: 'transparent', font: { size: 9 } },
+                    pointLabels: { color: '#94a3b8', font: { size: 11 } },
+                    suggestedMin: 0, suggestedMax: 1
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

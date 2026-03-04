@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block title %}IoT Sensors{% endblock %}
+{% block page_title %}📡 IoT Sensor Monitoring{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <div class="section-title">📡 Real-Time IoT Sensor Dashboard</div>
+        <div class="section-subtitle">Live data from soil probes, weather stations, and environmental sensors</div>
+    </div>
+    <div class="section-actions">
+        <div class="live-indicator">
+            <span class="pulse-dot"></span>
+            <span>AUTO-REFRESH 5s</span>
+        </div>
+    </div>
+</div>
+
+<!-- Soil Sensors -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">🌱</span> Soil Sensors</div>
+        <span class="card-badge badge-green">LIVE</span>
+    </div>
+    <div class="sensor-grid">
+        <div class="sensor-card soil">
+            <span class="gauge-icon">💧</span>
+            <div class="sensor-value" style="color: var(--accent-blue);" id="sMoisture">{{ soil.moisture }}</div>
+            <div class="sensor-unit">%</div>
+            <div class="sensor-label">Soil Moisture</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-blue" id="sMoistureBar" style="width: {{ soil.moisture }}%"></div>
+            </div>
+        </div>
+        <div class="sensor-card soil">
+            <span class="gauge-icon">🌡️</span>
+            <div class="sensor-value" style="color: var(--accent-orange);" id="sTemp">{{ soil.temperature }}</div>
+            <div class="sensor-unit">°C</div>
+            <div class="sensor-label">Soil Temperature</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-orange" id="sTempBar"
+                    style="width: {{ (soil.temperature / 50 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div class="sensor-card soil">
+            <span class="gauge-icon">🧪</span>
+            <div class="sensor-value" style="color: var(--accent-green);" id="sPH">{{ soil.ph }}</div>
+            <div class="sensor-unit">pH</div>
+            <div class="sensor-label">Soil pH Level</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-green" id="sPHBar" style="width: {{ (soil.ph / 14 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div class="sensor-card soil">
+            <span class="gauge-icon">⚡</span>
+            <div class="sensor-value" style="color: var(--accent-cyan);" id="sEC">{{ soil.ec }}</div>
+            <div class="sensor-unit">dS/m</div>
+            <div class="sensor-label">Elec. Conductivity</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-blue" id="sECBar" style="width: {{ (soil.ec / 2 * 100)|int }}%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NPK Sensors -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">🧬</span> Nutrient Levels (NPK)</div>
+        <span class="card-badge badge-blue">mg/kg</span>
+    </div>
+    <div class="grid-3">
+        <div
+            style="text-align: center; padding: 24px; background: var(--bg-input); border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+            <div style="font-size: 14px; font-weight: 700; color: var(--accent-green); margin-bottom: 4px;">NITROGEN (N)
+            </div>
+            <div style="font-size: 40px; font-weight: 900; font-family: var(--font-mono); color: var(--accent-green);"
+                id="sNitrogen">{{ soil.nitrogen }}</div>
+            <div style="font-size: 12px; color: var(--text-muted);">mg/kg • Optimal: 30-60</div>
+            <div class="gauge-bar" style="margin-top: 12px;">
+                <div class="gauge-bar-fill fill-green" style="width: {{ (soil.nitrogen / 80 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div
+            style="text-align: center; padding: 24px; background: var(--bg-input); border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+            <div style="font-size: 14px; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px;">PHOSPHORUS
+                (P)</div>
+            <div style="font-size: 40px; font-weight: 900; font-family: var(--font-mono); color: var(--accent-blue);"
+                id="sPhosphorus">{{ soil.phosphorus }}</div>
+            <div style="font-size: 12px; color: var(--text-muted);">mg/kg • Optimal: 20-40</div>
+            <div class="gauge-bar" style="margin-top: 12px;">
+                <div class="gauge-bar-fill fill-blue" style="width: {{ (soil.phosphorus / 60 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div
+            style="text-align: center; padding: 24px; background: var(--bg-input); border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+            <div style="font-size: 14px; font-weight: 700; color: var(--accent-purple); margin-bottom: 4px;">POTASSIUM
+                (K)</div>
+            <div style="font-size: 40px; font-weight: 900; font-family: var(--font-mono); color: var(--accent-purple);"
+                id="sPotassium">{{ soil.potassium }}</div>
+            <div style="font-size: 12px; color: var(--text-muted);">mg/kg • Optimal: 25-50</div>
+            <div class="gauge-bar" style="margin-top: 12px;">
+                <div class="gauge-bar-fill"
+                    style="width: {{ (soil.potassium / 70 * 100)|int }}%; background: var(--gradient-info);"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Weather Sensors -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">🌤️</span> Weather Station</div>
+        <span class="card-badge badge-blue">LIVE</span>
+    </div>
+    <div class="sensor-grid">
+        <div class="sensor-card weather">
+            <span class="gauge-icon">🌡️</span>
+            <div class="sensor-value" style="color: var(--accent-orange);" id="wTemp">{{ weather.temperature }}</div>
+            <div class="sensor-unit">°C</div>
+            <div class="sensor-label">Air Temperature</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">💧</span>
+            <div class="sensor-value" style="color: var(--accent-blue);" id="wHumidity">{{ weather.humidity }}</div>
+            <div class="sensor-unit">%</div>
+            <div class="sensor-label">Humidity</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">💨</span>
+            <div class="sensor-value" style="color: var(--accent-teal);" id="wWind">{{ weather.wind_speed }}</div>
+            <div class="sensor-unit">km/h {{ weather.wind_direction }}</div>
+            <div class="sensor-label">Wind Speed</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">☀️</span>
+            <div class="sensor-value" style="color: var(--accent-yellow);" id="wLight">{{ weather.light_intensity|int }}
+            </div>
+            <div class="sensor-unit">lux</div>
+            <div class="sensor-label">Light Intensity</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">🌧️</span>
+            <div class="sensor-value" style="color: var(--accent-cyan);" id="wRain">{{ weather.rainfall }}</div>
+            <div class="sensor-unit">mm</div>
+            <div class="sensor-label">Rainfall</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">🔆</span>
+            <div class="sensor-value" style="color: var(--accent-orange);" id="wUV">{{ weather.uv_index }}</div>
+            <div class="sensor-unit">UV Index</div>
+            <div class="sensor-label">UV Radiation</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">🌊</span>
+            <div class="sensor-value" style="color: var(--accent-blue);" id="wPressure">{{ weather.pressure|int }}</div>
+            <div class="sensor-unit">hPa</div>
+            <div class="sensor-label">Pressure</div>
+        </div>
+        <div class="sensor-card weather">
+            <span class="gauge-icon">🌫️</span>
+            <div class="sensor-value" style="color: var(--accent-teal);" id="wDew">{{ weather.dew_point }}</div>
+            <div class="sensor-unit">°C</div>
+            <div class="sensor-label">Dew Point</div>
+        </div>
+    </div>
+</div>
+
+<!-- Historical Chart -->
+<div class="card">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">📈</span> 24-Hour Sensor History</div>
+    </div>
+    <div class="chart-container" style="height: 320px;">
+        <canvas id="sensorHistoryChart"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Live update
+    function updateSensorPage() {
+        fetch('/api/sensor-data')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('sMoisture').textContent = data.soil.moisture;
+                document.getElementById('sTemp').textContent = data.soil.temperature;
+                document.getElementById('sPH').textContent = data.soil.ph;
+                document.getElementById('sEC').textContent = data.soil.ec;
+                document.getElementById('sNitrogen').textContent = data.soil.nitrogen;
+                document.getElementById('sPhosphorus').textContent = data.soil.phosphorus;
+                document.getElementById('sPotassium').textContent = data.soil.potassium;
+                document.getElementById('wTemp').textContent = data.weather.temperature;
+                document.getElementById('wHumidity').textContent = data.weather.humidity;
+                document.getElementById('wWind').textContent = data.weather.wind_speed;
+                document.getElementById('wLight').textContent = Math.round(data.weather.light_intensity);
+                document.getElementById('wRain').textContent = data.weather.rainfall;
+                document.getElementById('wUV').textContent = data.weather.uv_index;
+                document.getElementById('wPressure').textContent = Math.round(data.weather.pressure);
+                document.getElementById('wDew').textContent = data.weather.dew_point;
+
+                // Update bars
+                document.getElementById('sMoistureBar').style.width = data.soil.moisture + '%';
+                document.getElementById('sTempBar').style.width = (data.soil.temperature / 50 * 100) + '%';
+                document.getElementById('sPHBar').style.width = (data.soil.ph / 14 * 100) + '%';
+                document.getElementById('sECBar').style.width = (data.soil.ec / 2 * 100) + '%';
+            });
+    }
+    setInterval(updateSensorPage, 5000);
+
+    // History Chart
+    fetch('/api/historical-data?hours=24')
+        .then(r => r.json())
+        .then(data => {
+            new Chart(document.getElementById('sensorHistoryChart'), {
+                type: 'line',
+                data: {
+                    labels: data.map(d => d.timestamp),
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: data.map(d => d.temperature),
+                        borderColor: '#ff9100',
+                        backgroundColor: 'rgba(255,145,0,0.05)',
+                        fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2
+                    }, {
+                        label: 'Humidity (%)',
+                        data: data.map(d => d.humidity),
+                        borderColor: '#448aff',
+                        backgroundColor: 'rgba(68,138,255,0.05)',
+                        fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2
+                    }, {
+                        label: 'Soil Moisture (%)',
+                        data: data.map(d => d.soil_moisture),
+                        borderColor: '#00e676',
+                        backgroundColor: 'rgba(0,230,118,0.05)',
+                        fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2
+                    }, {
+                        label: 'Light (×100 lux)',
+                        data: data.map(d => d.light / 100),
+                        borderColor: '#ffea00',
+                        backgroundColor: 'rgba(255,234,0,0.03)',
+                        fill: true, tension: 0.4, pointRadius: 0, borderWidth: 1.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 12 } } },
+                    scales: {
+                        x: { grid: { color: 'rgba(148,163,184,0.05)' }, ticks: { color: '#64748b', maxTicksLimit: 12, font: { size: 10 } } },
+                        y: { grid: { color: 'rgba(148,163,184,0.05)' }, ticks: { color: '#64748b' } }
+                    },
+                    interaction: { intersect: false, mode: 'index' }
+                }
+            });
+        });
+</script>
+{% endblock %}

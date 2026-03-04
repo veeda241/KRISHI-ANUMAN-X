@@ -1,0 +1,11 @@
+__pycache__/
+Barrack A/
+Barrack B/
+Caso2/
+.ipynb_checkpoints/
+factoring.py
+*.png
+*.html
+*.txt
+*.tiff
+*.tif

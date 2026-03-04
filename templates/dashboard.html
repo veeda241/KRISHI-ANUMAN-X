@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}📊 Farm Intelligence Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Cards -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Total Farm Area</div>
+        <div class="kpi-value green">{{ kpis.total_area }} ha</div>
+        <div class="kpi-trend up">📐 {{ kpis.zones_monitored }} zones monitored</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Avg NDVI Index</div>
+        <div class="kpi-value blue">{{ kpis.avg_ndvi }}</div>
+        <div class="kpi-trend up">↑ 3.2% from last week</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Active Alerts</div>
+        <div class="kpi-value orange">{{ kpis.active_alerts }}</div>
+        <div class="kpi-trend {% if kpis.active_alerts > 3 %}down{% else %}up{% endif %}">
+            🔔 Requires attention
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Crop Health Score</div>
+        <div class="kpi-value cyan">{{ kpis.crop_health_score }}%</div>
+        <div class="kpi-trend up">↑ Healthy growth</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Water Efficiency</div>
+        <div class="kpi-value purple">{{ kpis.water_saved }}</div>
+        <div class="kpi-trend up">💧 Below allocation</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">AI Predictions</div>
+        <div class="kpi-value teal">247</div>
+        <div class="kpi-trend up">🧠 Today's analyses</div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🌡️</span> Environment Monitoring</div>
+            <span class="card-badge badge-green">LIVE</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="envChart"></canvas>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🌿</span> Crop Health Trends</div>
+            <span class="card-badge badge-blue">24H</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="healthChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Field Map & Alerts -->
+<div class="grid-2-1">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🗺️</span> Field Zone Map</div>
+            <span class="card-badge badge-green">NDVI</span>
+        </div>
+        <div class="field-map" id="fieldMap">
+            {% for zone in zones %}
+            <div class="field-zone" style="background: {{ zone.color }}40; border-color: {{ zone.color }};"
+                title="{{ zone.name }}: NDVI {{ zone.ndvi }}">
+                <div class="field-zone-name">{{ zone.name.split(' - ')[0] }}</div>
+                <div class="field-zone-ndvi">{{ zone.ndvi }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="ndvi-legend">
+            <div class="ndvi-legend-item" style="background: #1a237e30; color: #90caf9;">Water</div>
+            <div class="ndvi-legend-item" style="background: #f4433630; color: #ef9a9a;">Sparse</div>
+            <div class="ndvi-legend-item" style="background: #ff980030; color: #ffcc80;">Stress</div>
+            <div class="ndvi-legend-item" style="background: #ffeb3b30; color: #fff59d;">Moderate</div>
+            <div class="ndvi-legend-item" style="background: #8bc34a30; color: #c5e1a5;">Good</div>
+            <div class="ndvi-legend-item" style="background: #4caf5030; color: #a5d6a7;">Excellent</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🔔</span> Recent Alerts</div>
+            <span class="card-badge badge-orange">{{ alerts|length }}</span>
+        </div>
+        <div class="alert-list">
+            {% for alert in alerts[:4] %}
+            <div class="alert-item {{ alert.type }}">
+                <span class="alert-icon">{{ alert.icon }}</span>
+                <div class="alert-content">
+                    <div class="alert-title">{{ alert.title }}</div>
+                    <div class="alert-message">{{ alert.message }}</div>
+                    <div class="alert-action">→ {{ alert.action }}</div>
+                </div>
+                <span class="alert-time">{{ alert.time }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Sensor Gauges -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">📡</span> Live Sensor Readings</div>
+        <span class="card-badge badge-green">REAL-TIME</span>
+    </div>
+    <div class="gauge-grid">
+        <div class="gauge-item">
+            <span class="gauge-icon">💧</span>
+            <div class="gauge-value" style="color: var(--accent-blue);" id="soilMoisture">{{ soil.moisture }}%</div>
+            <div class="gauge-label">Soil Moisture</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-blue" style="width: {{ soil.moisture }}%"></div>
+            </div>
+        </div>
+        <div class="gauge-item">
+            <span class="gauge-icon">🌡️</span>
+            <div class="gauge-value" style="color: var(--accent-orange);" id="temperature">{{ weather.temperature }}°C
+            </div>
+            <div class="gauge-label">Temperature</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-orange" style="width: {{ (weather.temperature / 50 * 100)|int }}%">
+                </div>
+            </div>
+        </div>
+        <div class="gauge-item">
+            <span class="gauge-icon">💨</span>
+            <div class="gauge-value" style="color: var(--accent-cyan);" id="humidity">{{ weather.humidity }}%</div>
+            <div class="gauge-label">Humidity</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-blue" style="width: {{ weather.humidity }}%"></div>
+            </div>
+        </div>
+        <div class="gauge-item">
+            <span class="gauge-icon">🧪</span>
+            <div class="gauge-value" style="color: var(--accent-green);" id="soilPH">{{ soil.ph }}</div>
+            <div class="gauge-label">Soil pH</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-green" style="width: {{ (soil.ph / 14 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div class="gauge-item">
+            <span class="gauge-icon">☀️</span>
+            <div class="gauge-value" style="color: var(--accent-yellow);" id="lightIntensity">{{
+                weather.light_intensity|int }}</div>
+            <div class="gauge-label">Light (lux)</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-orange"
+                    style="width: {{ (weather.light_intensity / 1200 * 100)|int }}%"></div>
+            </div>
+        </div>
+        <div class="gauge-item">
+            <span class="gauge-icon">💨</span>
+            <div class="gauge-value" style="color: var(--accent-teal);" id="windSpeed">{{ weather.wind_speed }} km/h
+            </div>
+            <div class="gauge-label">Wind Speed</div>
+            <div class="gauge-bar">
+                <div class="gauge-bar-fill fill-green" style="width: {{ (weather.wind_speed / 40 * 100)|int }}%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Field Zones -->
+<div class="card">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">🌾</span> Field Zone Status</div>
+        <span class="card-badge badge-blue">{{ zones|length }} ZONES</span>
+    </div>
+    <div class="zone-grid">
+        {% for zone in zones %}
+        <div class="zone-card">
+            <div class="zone-header">
+                <div class="zone-name">{{ zone.name }}</div>
+                <div class="zone-health" style="background: {{ zone.color }}20; color: {{ zone.color }};">
+                    {{ zone.health }}
+                </div>
+            </div>
+            <div class="zone-ndvi-bar">
+                <div class="zone-ndvi-fill" style="width: {{ (zone.ndvi * 100)|int }}%; background: {{ zone.color }};">
+                </div>
+            </div>
+            <div class="zone-stats">
+                <div class="zone-stat">
+                    <div class="zone-stat-value" style="color: {{ zone.color }};">{{ zone.ndvi }}</div>
+                    <div class="zone-stat-label">NDVI</div>
+                </div>
+                <div class="zone-stat">
+                    <div class="zone-stat-value" style="color: var(--accent-blue);">{{ zone.moisture }}%</div>
+                    <div class="zone-stat-label">Moisture</div>
+                </div>
+                <div class="zone-stat">
+                    <div class="zone-stat-value" style="color: var(--text-secondary);">{{ zone.area_hectares }}ha</div>
+                    <div class="zone-stat-label">Area</div>
+                </div>
+            </div>
+            <div class="zone-action">📋 {{ zone.next_action }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Fetch historical data and draw charts
+    fetch('/api/historical-data?hours=24')
+        .then(r => r.json())
+        .then(data => {
+            const labels = data.map(d => d.timestamp);
+
+            // Environment Chart
+            new Chart(document.getElementById('envChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: data.map(d => d.temperature),
+                        borderColor: '#ff9100',
+                        backgroundColor: 'rgba(255,145,0,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }, {
+                        label: 'Humidity (%)',
+                        data: data.map(d => d.humidity),
+                        borderColor: '#448aff',
+                        backgroundColor: 'rgba(68,138,255,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }, {
+                        label: 'Soil Moisture (%)',
+                        data: data.map(d => d.soil_moisture),
+                        borderColor: '#00e676',
+                        backgroundColor: 'rgba(0,230,118,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 }, boxWidth: 12, padding: 16 }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(148,163,184,0.05)' },
+                            ticks: { color: '#64748b', font: { size: 10 }, maxTicksLimit: 12 }
+                        },
+                        y: {
+                            grid: { color: 'rgba(148,163,184,0.05)' },
+                            ticks: { color: '#64748b', font: { size: 10 } }
+                        }
+                    },
+                    interaction: { intersect: false, mode: 'index' }
+                }
+            });
+
+            // Health Chart
+            new Chart(document.getElementById('healthChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'NDVI',
+                        data: data.map(d => d.ndvi),
+                        borderColor: '#00e676',
+                        backgroundColor: 'rgba(0,230,118,0.15)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 2.5
+                    }, {
+                        label: 'Light Intensity (×100)',
+                        data: data.map(d => d.light / 100),
+                        borderColor: '#ffea00',
+                        backgroundColor: 'rgba(255,234,0,0.05)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 1.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 }, boxWidth: 12, padding: 16 }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(148,163,184,0.05)' },
+                            ticks: { color: '#64748b', font: { size: 10 }, maxTicksLimit: 12 }
+                        },
+                        y: {
+                            grid: { color: 'rgba(148,163,184,0.05)' },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            suggestedMin: 0, suggestedMax: 1
+                        }
+                    },
+                    interaction: { intersect: false, mode: 'index' }
+                }
+            });
+        });
+
+    // Live sensor data update
+    function updateSensors() {
+        fetch('/api/sensor-data')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('soilMoisture').textContent = data.soil.moisture + '%';
+                document.getElementById('temperature').textContent = data.weather.temperature + '°C';
+                document.getElementById('humidity').textContent = data.weather.humidity + '%';
+                document.getElementById('soilPH').textContent = data.soil.ph;
+                document.getElementById('lightIntensity').textContent = Math.round(data.weather.light_intensity);
+                document.getElementById('windSpeed').textContent = data.weather.wind_speed + ' km/h';
+            });
+    }
+    setInterval(updateSensors, 5000);
+</script>
+{% endblock %}

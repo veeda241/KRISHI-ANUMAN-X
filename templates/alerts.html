@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Smart Alerts{% endblock %}
+{% block page_title %}🔔 Smart Alert System{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <div>
+        <div class="section-title">🔔 AI-Driven Smart Alerts</div>
+        <div class="section-subtitle">Real-time alerts and actionable recommendations from the AI engine</div>
+    </div>
+    <div class="section-actions">
+        <button class="btn btn-secondary" onclick="refreshAlerts()">🔄 Refresh</button>
+    </div>
+</div>
+
+<!-- Alert Summary -->
+<div class="kpi-grid">
+    {% set critical = alerts | selectattr('type', 'equalto', 'critical') | list | length %}
+    {% set warning = alerts | selectattr('type', 'equalto', 'warning') | list | length %}
+    {% set info = alerts | selectattr('type', 'equalto', 'info') | list | length %}
+    {% set success = alerts | selectattr('type', 'equalto', 'success') | list | length %}
+
+    <div class="kpi-card">
+        <div class="kpi-label">Total Alerts</div>
+        <div class="kpi-value orange">{{ alerts|length }}</div>
+        <div class="kpi-trend">📊 Active alerts</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Critical</div>
+        <div class="kpi-value" style="color: var(--accent-red);">{{ critical }}</div>
+        <div class="kpi-trend down">🚨 Immediate action</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Warnings</div>
+        <div class="kpi-value orange">{{ warning }}</div>
+        <div class="kpi-trend">⚠️ Needs attention</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Resolved</div>
+        <div class="kpi-value green">{{ success }}</div>
+        <div class="kpi-trend up">✅ Completed</div>
+    </div>
+</div>
+
+<!-- Alert Feed -->
+<div class="card" style="margin-bottom: 28px;">
+    <div class="card-header">
+        <div class="card-title"><span class="icon">📋</span> Alert Feed</div>
+        <span class="card-badge badge-orange">LIVE</span>
+    </div>
+    <div class="alert-list" id="alertFeed">
+        {% for alert in alerts %}
+        <div class="alert-item {{ alert.type }}">
+            <span class="alert-icon">{{ alert.icon }}</span>
+            <div class="alert-content">
+                <div class="alert-title">{{ alert.title }}</div>
+                <div class="alert-message">{{ alert.message }}</div>
+                <div class="alert-action">→ {{ alert.action }}</div>
+            </div>
+            <span class="alert-time">{{ alert.time }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Alert Insights -->
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">📊</span> Alert Distribution</div>
+        </div>
+        <div class="chart-container">
+            <canvas id="alertDistChart"></canvas>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title"><span class="icon">🤖</span> AI Action Summary</div>
+        </div>
+        <div class="alert-list">
+            <div class="alert-item success" style="opacity: 1;">
+                <span class="alert-icon">💧</span>
+                <div class="alert-content">
+                    <div class="alert-title">Smart Irrigation</div>
+                    <div class="alert-message">AI optimized irrigation schedule saving 30% water usage across all zones.
+                    </div>
+                </div>
+            </div>
+            <div class="alert-item info" style="opacity: 1;">
+                <span class="alert-icon">🛰️</span>
+                <div class="alert-content">
+                    <div class="alert-title">Drone Survey Scheduled</div>
+                    <div class="alert-message">Multispectral drone scan scheduled for tomorrow 6:00 AM covering 45
+                        hectares.</div>
+                </div>
+            </div>
+            <div class="alert-item info" style="opacity: 1;">
+                <span class="alert-icon">🌾</span>
+                <div class="alert-content">
+                    <div class="alert-title">Harvest Prediction</div>
+                    <div class="alert-message">AI predicts optimal harvest window for Zone B in 12-15 days based on NDVI
+                        trends.</div>
+                </div>
+            </div>
+            <div class="alert-item success" style="opacity: 1;">
+                <span class="alert-icon">🛡️</span>
+                <div class="alert-content">
+                    <div class="alert-title">Pest Prevention</div>
+                    <div class="alert-message">Early detection prevented aphid spread. Biological control deployed
+                        successfully.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Alert Distribution Chart
+    new Chart(document.getElementById('alertDistChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Critical', 'Warning', 'Info', 'Resolved'],
+            datasets: [{
+                data: [{{ critical }}, {{ warning }}, {{ info }}, {{ success }}],
+        backgroundColor: ['#ff174480', '#ff910080', '#448aff80', '#00e67680'],
+        borderColor: ['#ff1744', '#ff9100', '#448aff', '#00e676'],
+        borderWidth: 2,
+        hoverOffset: 8
+            }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { color: '#94a3b8', font: { size: 12 }, padding: 16, boxWidth: 14 }
+            }
+        }
+    }
+    });
+
+    function refreshAlerts() {
+        fetch('/api/alerts')
+            .then(r => r.json())
+            .then(alerts => {
+                const feed = document.getElementById('alertFeed');
+                feed.innerHTML = alerts.map(a => `
+                    <div class="alert-item ${a.type}">
+                        <span class="alert-icon">${a.icon}</span>
+                        <div class="alert-content">
+                            <div class="alert-title">${a.title}</div>
+                            <div class="alert-message">${a.message}</div>
+                            <div class="alert-action">→ ${a.action}</div>
+                        </div>
+                        <span class="alert-time">${a.time}</span>
+                    </div>
+                `).join('');
+            });
+    }
+</script>
+{% endblock %}
