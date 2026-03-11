@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriMonitor AI - Pest Control Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                        "warning": "#ffbf00",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">agriculture</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none">AgriMonitor AI</h1>
+<p class="text-xs text-primary font-medium">Precision Farming AI</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">potted_plant</span>
+<span class="text-sm font-medium">Fields</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white rounded-lg shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">bug_report</span>
+<span class="text-sm font-medium">Pest Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-medium">Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBluc04rjlLNq7twkVWewepTNdWNheQcN_XVnJXpTKQm87G_uL2MRA814Tb3GXPjlnCuOOb1IwFwhoinftpaGxpx3ex0l7JQO6ffVcDUT2ViRAmnNmAXB45YFJop6f64dGD8jJVlCIP9qdjcVFI0dFpizyZhdiGOZoTLaOCOyxJYFEXQdHhMQaRwLNmhpHjVs_vF8B-KetFJXSf5xT13t8CFQBWAi6uWyEfVWSsFF1aTBidfXdRfr-LrXdo8lb2M0QudcM2P56awtI"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Dr. Aris Thorne</p>
+<p class="text-xs text-slate-500 truncate">Lead Agronomist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-8 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<h2 class="text-xl font-bold tracking-tight">Pest Control Intelligence</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-900 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search farm sections..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full ring-2 ring-white dark:ring-background-dark"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Risk Level Summary & Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<p class="text-sm text-slate-500 font-medium">Farm Area at Risk</p>
+<h3 class="text-3xl font-bold mt-1 text-danger">24.8%</h3>
+<p class="text-xs text-danger flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5.2% from last week
+                            </p>
+</div>
+<div class="w-16 h-16 bg-danger/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-danger text-3xl">emergency_home</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<p class="text-sm text-slate-500 font-medium">Active Threats</p>
+<h3 class="text-3xl font-bold mt-1">12 <span class="text-sm font-normal text-slate-400">Species</span></h3>
+<p class="text-xs text-primary flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs">check_circle</span> 4 Resolved recently
+                            </p>
+</div>
+<div class="w-16 h-16 bg-warning/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-warning text-3xl">pest_control</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<p class="text-sm text-slate-500 font-medium">AI Confidence Index</p>
+<h3 class="text-3xl font-bold mt-1 text-primary">98.2%</h3>
+<p class="text-xs text-slate-400 mt-1">Based on 1.2k daily drone scans</p>
+</div>
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+</div>
+</div>
+</div>
+<!-- Main Risk Map -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<div class="xl:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">Field Pest Risk Map</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-medium hover:bg-slate-50">Satellite</button>
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-medium">Risk Heatmap</button>
+</div>
+</div>
+<div class="relative aspect-video bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 group">
+<img class="w-full h-full object-cover opacity-80" data-alt="Aerial view of farm fields with heatmap overlay" data-location="Kansas Farm Belt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6tEktK2YxjzlhDqp3Db0DujCPR2hUGqjc7X9ggToLyVALrcsaG3oLuBy4kVSxp9VDCClJ8yr4pOK3pi_SWE4YajQOHpEjtJ2nvMVA6ha9d2KaE5vQVeKm6pBMW95I0W5NiKXiREPzw0Hqhs0u1sW5_ygKK4ijUW6bnQ4zB1rawC9xdzOVSfO9W2hTldrBD6yTYCYExJ-CP6gsRWozNc-l6BLBrx2e-7x4gx74uP5EtCK5hVGhIWKeH2RYD3f1vWEj5IA6jw-Qrzo"/>
+<!-- Heatmap Overlays (Simplified with gradients) -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-32 h-32 bg-danger/40 blur-3xl rounded-full"></div>
+<div class="absolute bottom-1/3 right-1/4 w-48 h-48 bg-warning/30 blur-3xl rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 w-24 h-24 bg-danger/50 blur-2xl rounded-full animate-pulse"></div>
+</div>
+<!-- Map Controls -->
+<div class="absolute right-4 bottom-4 flex flex-col gap-2">
+<button class="p-2 bg-white dark:bg-slate-900 shadow-lg rounded-lg hover:text-primary"><span class="material-symbols-outlined">add</span></button>
+<button class="p-2 bg-white dark:bg-slate-900 shadow-lg rounded-lg hover:text-primary"><span class="material-symbols-outlined">remove</span></button>
+<button class="p-2 bg-white dark:bg-slate-900 shadow-lg rounded-lg hover:text-primary"><span class="material-symbols-outlined">my_location</span></button>
+</div>
+<!-- Map Legend -->
+<div class="absolute left-4 bottom-4 p-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-lg border border-slate-200 dark:border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Risk Legend</p>
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-danger"></div>
+<span class="text-xs">Critical Risk</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-warning"></div>
+<span class="text-xs">Warning</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs">Healthy Area</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended Actions -->
+<div class="space-y-4">
+<h3 class="text-lg font-bold">Recommended Actions</h3>
+<div class="space-y-3">
+<div class="p-4 bg-danger/5 border-l-4 border-danger rounded-lg">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-danger">precision_manufacturing</span>
+<div>
+<h4 class="text-sm font-bold">Targeted Spraying: Sector 4B</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">High concentration of Aphids detected. Deploy drone squadron with organic Neem solution.</p>
+<button class="mt-2 px-3 py-1 bg-danger text-white text-xs rounded-lg font-bold">Execute Protocol</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-warning/5 border-l-4 border-warning rounded-lg">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-warning">water_drop</span>
+<div>
+<h4 class="text-sm font-bold">Increase Irrigation: Sector 1C</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Dry soil conditions are attracting Spider Mites. Adjust schedule by +15%.</p>
+<button class="mt-2 px-3 py-1 bg-warning text-slate-900 text-xs rounded-lg font-bold">Update Schedule</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-primary/5 border-l-4 border-primary rounded-lg">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">biotech</span>
+<div>
+<h4 class="text-sm font-bold">Soil Analysis: Sector 2A</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Ph levels fluctuating. Recommended organic compost layer application.</p>
+<button class="mt-2 px-3 py-1 bg-primary text-white text-xs rounded-lg font-bold">Log Activity</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-900 text-white rounded-xl shadow-xl overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="text-sm font-bold">Monthly Forecast</h4>
+<p class="text-xs text-slate-400 mt-1">Pest activity predicted to drop by 15% due to incoming cold front.</p>
+<a class="text-primary text-xs font-bold mt-2 inline-block hover:underline" href="#">View Full Analysis →</a>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-20">
+<span class="material-symbols-outlined text-8xl">cloudy_snowing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI-Identified Pest Threats List -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">AI-Identified Pest Threats</h3>
+<button class="text-primary text-sm font-bold hover:underline">View Historical Data</button>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Species</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Location</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Confidence</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Severity</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Action Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-danger">bug_report</span>
+</div>
+<span class="font-medium">Aphids (Myzus persicae)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Sector 4B (North Corn)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden w-24">
+<div class="h-full bg-primary" style="width: 98%"></div>
+</div>
+<span class="text-xs font-bold text-primary">98%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 bg-danger/10 text-danger rounded-full text-xs font-bold">High</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm flex items-center gap-2 text-warning">
+<span class="material-symbols-outlined text-sm">schedule</span> Pending
+                                        </span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-warning">bug_report</span>
+</div>
+<span class="font-medium">Spider Mites</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Sector 1C (Soybean East)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden w-24">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+<span class="text-xs font-bold text-primary">85%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 bg-warning/10 text-warning rounded-full text-xs font-bold">Medium</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span> In Progress
+                                        </span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">bug_report</span>
+</div>
+<span class="font-medium">Cabbage Loopers</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Sector 2A (Experimental Plot)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden w-24">
+<div class="h-full bg-primary" style="width: 92%"></div>
+</div>
+<span class="text-xs font-bold text-primary">92%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-full text-xs font-bold">Low</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">monitoring</span> Monitoring
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

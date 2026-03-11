@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriPulse AI - AI-Powered Agricultural Monitoring</title>
+<!-- Google Font: Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#13ec13',
+              dark: '#0e9e0e',
+              light: '#dcfce7',
+            },
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .hero-bg {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+<!-- BEGIN: MainHeader -->
+<header class="w-full bg-white/90 backdrop-blur-md sticky top-0 z-50 py-4 px-6 md:px-12 flex justify-between items-center border-b border-slate-100">
+<div class="flex items-center gap-2" data-purpose="brand-logo">
+<svg class="w-8 h-8 text-brand" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19,15C19,13.34 17.66,12 16,12H13V11H16V9H13V8H11V11H8C6.34,11 5,12.34 5,14V17H19V15M3,17H21V19H3V17M12,2C6.48,2 2,6.48 2,12V15H4V12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12V15H22V12C22,6.48 17.52,2 12,2Z"></path>
+</svg>
+<span class="text-xl font-bold tracking-tight">AgriPulse AI</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+<a class="hover:text-brand transition-colors" href="#">Features</a>
+<a class="hover:text-brand transition-colors" href="#">How it Works</a>
+<a class="hover:text-brand transition-colors" href="#">Pricing</a>
+<a class="hover:text-brand transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-brand hover:bg-brand-dark text-black font-bold py-2 px-6 rounded-custom text-sm transition-all shadow-sm">
+        Get Started
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+<div class="hero-bg min-h-[500px] md:min-h-[600px] rounded-[32px] flex flex-col items-center justify-center text-center p-8 md:p-16 text-white relative overflow-hidden">
+<div class="max-w-3xl z-10">
+<h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          AI-Powered Agricultural Monitoring
+        </h1>
+<p class="text-lg md:text-xl text-slate-200 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
+          Empowering farmers and agronomists with real-time insights for healthier crops, optimized resources, and higher yields.
+        </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="bg-brand hover:bg-brand-dark text-black font-bold py-4 px-8 rounded-custom text-base w-full sm:w-auto shadow-lg transition-transform hover:scale-105">
+            Start Free Trial
+          </button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold py-4 px-8 rounded-custom text-base w-full sm:w-auto border border-white/20 transition-all">
+            View Demo
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: FeatureIntro -->
+<section class="max-w-4xl mx-auto px-6 py-16 text-center">
+<h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Actionable Insights from the Sky to the Soil</h2>
+<p class="text-slate-500 text-lg leading-relaxed">
+      Discover how AgriPulse AI transforms agricultural monitoring with cutting-edge machine learning and satellite imagery.
+    </p>
+</section>
+<!-- END: FeatureIntro -->
+<!-- BEGIN: FeaturesGrid -->
+<section class="max-w-7xl mx-auto px-6 pb-24">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1: Crop Health -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="rounded-xl overflow-hidden mb-6 h-48">
+<img alt="Real-time Crop Health Map" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD18O_4gRBA4C4uBwcMwv9cuWTjxDDowCfRPNmCrVOdc25EfjQC9b6jf0bXxJMB4xuts8UH01A1OyCT5MTkza2BlJVqxv9izLcXSKFoSQCd0Po2nzvDFoJ1ypKTwnEew8jtCt-QDZ3jnGq3oiGOHibJnRWB_mMl_pjZLA978F4q_56Zr8WPUyDs0egaBOAmLmP0imxEphDayy3bmLwBGCzNdbZoyaGj6SnmItZu9vOJVsckV7NRmBYW67o5oQPBJ99SpJHpEusXM14"/>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="text-brand">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5Z"></path></svg>
+</span>
+<h3 class="font-bold text-xl">Real-time Crop Health</h3>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+          Monitor crop vitality continuously using advanced NDVI mapping technology. Identify stress early and intervene precisely where needed.
+        </p>
+</div>
+<!-- Card 2: Soil Analysis -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="rounded-xl overflow-hidden mb-6 h-48">
+<img alt="Soil Condition Analysis" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl32PIOa5g_Lky3p5X9oQqROKeVgtZf7i7OIjdcAXSumMBudGOTbW3NQyo7vt0p-XnJqxwY395fw2qRth0kv99_WIidTyCQ3X_C62t-XT6ynlFjPxpB76qjMfy1ddOS5LhFTZfrnRC2FDUenzPjItNsMS_1ZAygqMXfWu0h3KstbcYxo6xBlHb4TdOj-4L_Meu_gr2emQT4AoEF_j_LBNCmiVtdbZOODMlRwKrraPKaOVbnRTge00qeMzTsY9atNxwNajAPfO_R14"/>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="text-brand">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"></path></svg>
+</span>
+<h3 class="font-bold text-xl">Soil Condition Analysis</h3>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+          Analyze moisture levels, nutrient content, and overall soil health indicators to optimize your fertilization and irrigation schedules.
+        </p>
+</div>
+<!-- Card 3: Pest Risk -->
+<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+<div class="rounded-xl overflow-hidden mb-6 h-48">
+<img alt="Pest Risk Prediction" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVNe24tV2HPVACrHmgIKdoPY6RCbd3PvSCK7NR2YeTNebI-ocm6dqlXQ95MFtQugKU0DgggZSgVjkmth6pLfLiRnldkXq_NWR_o_p_7GWR4xERaW3rm6q7mhI5ECsyBqK2CDQxkI347Y1fG1qz1rNigNCaMBrxrg5PvnEW10xzKd1Tm7TAug5VyYCPolQ0eT7_2oZpB0Ak5jdguC7s9YKrtdZVOWnoUMBPzkeSYIOaO_ZPJTbhtILhhKJ4VkedJ_BSQqheKlHximY"/>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="text-brand">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z"></path></svg>
+</span>
+<h3 class="font-bold text-xl">AI Pest Risk Prediction</h3>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+          Predict and prevent pest outbreaks before they happen. Our machine learning models analyze weather and historical data to forecast risks.
+        </p>
+</div>
+</div>
+</section>
+<!-- END: FeaturesGrid -->
+<!-- BEGIN: CallToAction -->
+<section class="max-w-7xl mx-auto px-6 pb-24">
+<div class="bg-brand-light rounded-3xl p-12 md:p-20 text-center flex flex-col items-center">
+<div class="bg-brand text-black p-3 rounded-xl mb-8">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"></path></svg>
+</div>
+<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 max-w-2xl">Ready to transform your farming operations?</h2>
+<p class="text-slate-600 text-lg md:text-xl mb-10 max-w-3xl leading-relaxed">
+        Join thousands of forward-thinking farmers and agronomists using AgriPulse AI to maximize their yields, reduce costs, and minimize environmental risks.
+      </p>
+<button class="bg-brand hover:bg-brand-dark text-black font-bold py-4 px-12 rounded-custom text-lg shadow-md hover:shadow-lg transition-all">
+        Sign Up Now
+      </button>
+</div>
+</section>
+<!-- END: CallToAction -->
+<!-- BEGIN: Footer -->
+<footer class="border-t border-slate-100 py-12 px-6">
+<div class="max-w-7xl mx-auto flex flex-col items-center">
+<div class="flex flex-wrap justify-center gap-6 md:gap-12 mb-8 text-sm font-medium text-slate-500">
+<a class="hover:text-brand" href="#">Privacy Policy</a>
+<a class="hover:text-brand" href="#">Terms of Service</a>
+<a class="hover:text-brand" href="#">Support</a>
+<a class="hover:text-brand" href="#">Documentation</a>
+</div>
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<svg class="w-5 h-5 text-brand" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19,15C19,13.34 17.66,12 16,12H13V11H16V9H13V8H11V11H8C6.34,11 5,12.34 5,14V17H19V15M3,17H21V19H3V17M12,2C6.48,2 2,6.48 2,12V15H4V12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12V15H22V12C22,6.48 17.52,2 12,2Z"></path>
+</svg>
+<span>© 2024 AgriPulse AI. All rights reserved.</span>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

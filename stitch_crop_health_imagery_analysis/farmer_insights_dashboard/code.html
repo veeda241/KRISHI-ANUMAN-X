@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmer Insights Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex h-screen w-full bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex h-full w-64 flex-col border-r border-primary/20 bg-background-light dark:bg-background-dark/90 shrink-0">
+<div class="flex items-center gap-4 px-6 py-5 border-b border-primary/20">
+<div class="size-8 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">agriculture</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">AgriSense AI</h2>
+</div>
+<div class="flex flex-1 flex-col justify-between p-4 overflow-y-auto">
+<div class="flex flex-col gap-6">
+<!-- User Profile Snippet -->
+<div class="flex items-center gap-3 p-2 rounded-xl bg-primary/10">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/30" data-alt="Farmer profile portrait picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCb68lKwzFUVFNuXTa3pfqECCpbhl8kND_ezmOYt0fVNo5N_r3Ir5Xu_q2FoKzZPWv_-_NYlf_gXKzSln2s4DrwpBGUsXUqukxqk5AMd-PghSQWp2PxqMtLZDrqqa97OtEISAnCLf3-K09o3LHrGK4bngrEKXFYbMJQE4O_xPmP1Ehhs4Ycv4sGsaNOJxi_anUXMgKG6EAEPBvn2m0n5HLJ6aq2CY-GxEm92YJ4wCJdNVotlqunMZKdvXF7XYMSTcadNQHpHmKBclc");'></div>
+<div class="flex flex-col overflow-hidden">
+<h3 class="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">Jane Doe Farm</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs truncate">Premium Plan</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-slate-900 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-sm">Map Insights</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="text-sm">Sensor Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-rose-500">warning</span>
+<span class="text-sm">AI Risk Alerts</span>
+<span class="ml-auto bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-blue-500">cloud</span>
+<span class="text-sm">Weather</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4 mt-8 border-t border-primary/20 pt-4">
+<button class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg h-10 bg-primary text-slate-900 text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add New Field</span>
+</button>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-sm">Support</span>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-primary/20 px-8 py-4 bg-background-light dark:bg-background-dark/95 backdrop-blur-sm z-10 shrink-0">
+<div class="flex-1 max-w-md">
+<div class="flex items-center h-10 px-4 rounded-xl bg-primary/10 border border-primary/20 focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/50 transition-all">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 mr-2">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 p-0" placeholder="Search fields, alerts, or data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-4">
+<button class="flex items-center justify-center size-10 rounded-xl bg-primary/10 text-slate-700 dark:text-slate-300 hover:bg-primary/20 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-rose-500 rounded-full border border-background-light dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-xl bg-primary/10 text-slate-700 dark:text-slate-300 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Scrollable Area -->
+<div class="flex-1 overflow-y-auto p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- Page Title & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Dashboard Overview</h1>
+<p class="text-slate-600 dark:text-slate-400 text-sm mt-1">Real-time insights and monitoring for all active fields.</p>
+</div>
+<div class="flex gap-3">
+<select class="h-9 px-3 rounded-lg bg-primary/10 border border-primary/20 text-sm text-slate-900 dark:text-slate-100 focus:ring-primary focus:border-primary">
+<option>All Fields</option>
+<option>North Sector</option>
+<option>East Valley</option>
+</select>
+<select class="h-9 px-3 rounded-lg bg-primary/10 border border-primary/20 text-sm text-slate-900 dark:text-slate-100 focus:ring-primary focus:border-primary">
+<option>Today</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+</div>
+<!-- Top Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col p-5 rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-primary">water_drop</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-xl">water_drop</span>
+<h3 class="text-sm font-semibold text-slate-600 dark:text-slate-300">Avg Soil Moisture</h3>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-bold text-slate-900 dark:text-slate-100">45%</span>
+<span class="text-xs font-medium text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-0.5 rounded-full flex items-center"><span class="material-symbols-outlined text-[12px]">trending_up</span> +2%</span>
+</div>
+<p class="text-xs text-slate-500 mt-2">Optimal range: 40-60%</p>
+</div>
+<div class="flex flex-col p-5 rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-primary">science</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+<h3 class="text-sm font-semibold text-slate-600 dark:text-slate-300">Average pH Level</h3>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-bold text-slate-900 dark:text-slate-100">6.5</span>
+<span class="text-xs font-medium text-rose-600 bg-rose-100 dark:bg-rose-900/30 px-2 py-0.5 rounded-full flex items-center"><span class="material-symbols-outlined text-[12px]">trending_down</span> -0.1</span>
+</div>
+<p class="text-xs text-slate-500 mt-2">Slightly acidic, monitor closely.</p>
+</div>
+<div class="flex flex-col p-5 rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-primary">grass</span>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-xl">grass</span>
+<h3 class="text-sm font-semibold text-slate-600 dark:text-slate-300">Nitrogen Level</h3>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-bold text-slate-900 dark:text-slate-100">Optimum</span>
+<span class="text-xs font-medium text-slate-600 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded-full">Stable</span>
+</div>
+<p class="text-xs text-slate-500 mt-2">Last tested: 2 hours ago</p>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Map Widget (Spans 2 columns) -->
+<div class="lg:col-span-2 flex flex-col rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm overflow-hidden min-h-[400px]">
+<div class="flex items-center justify-between p-4 border-b border-primary/10">
+<h3 class="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">layers</span>
+                                    Multispectral Field Map
+                                </h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs font-medium rounded-md bg-primary text-slate-900">NDVI</button>
+<button class="px-3 py-1 text-xs font-medium rounded-md bg-primary/10 text-slate-600 dark:text-slate-300 hover:bg-primary/20">Moisture</button>
+</div>
+</div>
+<div class="flex-1 relative bg-slate-200 dark:bg-slate-700">
+<!-- Mock Map Area -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Satellite map view of agricultural fields with heat map overlay" data-location="Midwest Farm Region" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKxOrjrVPS2M6PCIbUSR7CgXOX_5ZCdwtD_9lMKZ-dc8zUFP5xt4wQoxtUphEulskPvcC7BZbys8s3HbsmcjLRN9g20BUFnIjIK1MtovGPe_W_UMpE5B9BcSEpHivodZCuNPwEgouRTr6yGO7vtwb_l4hvQa1X4YyhtqwE15ZJt7XJBdAb-9yJbPi4cd_VxpWrY2ljCMUldzpz-3e0KAIfLMlKQxqmWDVMsuhqYh3bAS64Jg0qHKJstOlfbhXcpOmjD10G50SyY58');">
+<!-- Heatmap overlay abstraction -->
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 via-yellow-500/20 to-rose-500/20 mix-blend-multiply"></div>
+</div>
+<!-- Map Controls / Legend -->
+<div class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur rounded-lg p-3 shadow-sm border border-slate-200 dark:border-slate-700">
+<div class="text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">Vegetation Health</div>
+<div class="w-32 h-2 rounded-full bg-gradient-to-r from-rose-500 via-yellow-400 to-emerald-500"></div>
+<div class="flex justify-between text-[10px] text-slate-500 mt-1">
+<span>Poor</span>
+<span>Excellent</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar column for Alerts & Weather -->
+<div class="flex flex-col gap-6">
+<!-- AI Risk Alerts -->
+<div class="flex flex-col rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm">
+<div class="flex items-center justify-between p-4 border-b border-primary/10">
+<h3 class="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-500">warning</span>
+                                        AI Risk Alerts
+                                    </h3>
+<button class="text-xs text-primary hover:underline">View All</button>
+</div>
+<div class="p-2 space-y-2">
+<!-- Red Alert -->
+<div class="flex items-start gap-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-900/10 border border-rose-100 dark:border-rose-900/30">
+<div class="mt-0.5 size-2 rounded-full bg-rose-500 shrink-0"></div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Aphid Infestation Risk</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">High probability (87%) in East Valley field based on current humidity and temperature.</p>
+</div>
+</div>
+<!-- Yellow Alert -->
+<div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/30">
+<div class="mt-0.5 size-2 rounded-full bg-amber-500 shrink-0"></div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Drying Soil Trend</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">North Sector showing rapid moisture loss. Irrigation recommended within 48h.</p>
+</div>
+</div>
+<!-- Green Info -->
+<div class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/30">
+<div class="mt-0.5 size-2 rounded-full bg-emerald-500 shrink-0"></div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Fertilizer Uptake</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Recent application performing optimally across all monitored zones.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Ag-Optimized Weather Widget -->
+<div class="flex flex-col rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800 border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-semibold text-slate-900 dark:text-slate-100">Local Forecast</h3>
+<p class="text-xs text-slate-500">Optimized for farming</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-amber-500">partly_cloudy_day</span>
+</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-4xl font-bold text-slate-900 dark:text-slate-100">72°</span>
+<span class="text-sm text-slate-500 mb-1">F / 22°C</span>
+</div>
+<div class="grid grid-cols-2 gap-3 text-xs">
+<div class="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-blue-500">water_drop</span>
+<span class="text-slate-700 dark:text-slate-300">Rain: 10%</span>
+</div>
+<div class="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-slate-500">air</span>
+<span class="text-slate-700 dark:text-slate-300">Wind: 5 mph</span>
+</div>
+<div class="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg col-span-2">
+<span class="material-symbols-outlined text-[16px] text-emerald-500">agriculture</span>
+<span class="text-slate-700 dark:text-slate-300 font-medium">Spraying Window: Good (Next 4h)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

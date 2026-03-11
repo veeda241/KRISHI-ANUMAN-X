@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crop Health &amp; Imagery Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen antialiased">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-7xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-primary/20 px-10 py-3 mb-6 bg-white dark:bg-slate-900/50 rounded-xl shadow-sm">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-3xl">agriculture</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">AgriMonitor AI</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Fields</a>
+<a class="text-primary border-b-2 border-primary pb-1 text-sm font-bold" href="#">Analysis</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Reports</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Settings</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/30" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-XC7sJzRjhqEEUQ9pB5FPy_lIMwnGCzp4qdRVFXrsBZ80W9HJc6ELkCBny1nzNCKFG_drqQS9i8nHvAchIs6dPh-hmO4DYC0jxLzA3bnKn6KdwYZXxsGgmiJHkXVFSSGJsg-mayHVnKXOiSEKUVrvFav10ijrjvTJcFy452hrEk4QEzC6j4G-51JraTJi6NKUI8iUjxxoLV57X-ZGDo5_3Fdxm7M6VbGGvn_uNRyQMYpAymA6aXrn8rCwMxQjrlTq3kotadVLRPk");'></div>
+</div>
+</header>
+<div class="flex flex-wrap justify-between gap-3 px-4 mb-6">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-tight">Crop Health &amp; Imagery Analysis</h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg font-normal">Compare multispectral imaging data and view AI-generated recommendations.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary/50 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-lg font-medium transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                Date Range
+                            </button>
+<button class="flex items-center gap-2 bg-primary text-background-dark px-5 py-2 rounded-lg font-bold hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-sm">download</span>
+                                Export Report
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 px-4 mb-8">
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/80">
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Then vs. Now Map Viewer</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold border border-primary/20">NDVI</span>
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-full text-xs font-medium border border-slate-200 dark:border-slate-700">Thermal</span>
+</div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4 aspect-[2/1]">
+<div class="relative rounded-lg overflow-hidden group">
+<div class="absolute top-3 left-3 bg-black/70 text-white px-3 py-1 rounded backdrop-blur-sm z-10 text-sm font-medium">May 15, 2023</div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Satellite map view of farm field past" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBC5G4kQ_V1mhIQ-Yo3WDZbr3dtAM2Dt2bO1d8IW6gLe5eGVVbmTuTrYwt8lJjJ3ZzBLslpVnulCSeGsMzFpE0N_i5im6t2uD8zHO630HN7HJ-RHL62zis-Bd0MLrkAShpZPeAQDtvjf-c4vwPZlRpuf6ePcTgZPQASGKWn0HjcFMOLoXElxwfEG-aFMCw1pm5I6XGpKl5dot2N7zJNXOZZs_cdnWs-o3dRmOk74aAwjOWz9tfnPrOtzmGHsOLP2RsyQ5utOEmybKw");'></div>
+<div class="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 transition-colors pointer-events-none rounded-lg"></div>
+</div>
+<div class="relative rounded-lg overflow-hidden group">
+<div class="absolute top-3 left-3 bg-primary text-background-dark px-3 py-1 rounded shadow-md z-10 text-sm font-bold">Today</div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Satellite map view of farm field current" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDBo8Nne1oSvleE5YqMaBa-vY67uhAdx5Bfepvj4BzSJyZrGl6eLh8ZZfF-VVBeXCBwD_jIBtUyO1u2GFj7D5X0znBs1Y1u0iZ4rdbY9aDaZIfscZJUwA5oMbdrC8IBAiNN0BSYG-DzxCF6xXpaMagW9GJiuPBprQe1E-ZMdsxgaXYE55UsbfrhqLHPhqjXhOzDhyuS6aDMPwPHvIRUdgeIHSQVz7PLB8TVIVmK-0YZDU2yOyNfzJV4xlQ60HiBk-XSzfjbZYJnNV0");'></div>
+<div class="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 transition-colors pointer-events-none rounded-lg"></div>
+</div>
+</div>
+<div class="px-6 py-3 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex justify-center gap-8 text-sm">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span>Low Vigor</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400"></span>Medium Vigor</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span>High Vigor</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/80">
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">Biomass Health Trend</h2>
+<select class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2">
+<option>North Field</option>
+<option>South Sector</option>
+<option>All Fields</option>
+</select>
+</div>
+<div class="p-6">
+<div class="h-64 w-full flex items-end justify-between gap-2 relative">
+<div class="absolute inset-0 flex flex-col justify-between text-xs text-slate-400 dark:text-slate-500 pointer-events-none">
+<div class="border-b border-slate-100 dark:border-slate-800 w-full h-0 flex items-center"><span class="bg-white dark:bg-slate-900 px-1 -ml-6">1.0</span></div>
+<div class="border-b border-slate-100 dark:border-slate-800 w-full h-0 flex items-center"><span class="bg-white dark:bg-slate-900 px-1 -ml-6">0.8</span></div>
+<div class="border-b border-slate-100 dark:border-slate-800 w-full h-0 flex items-center"><span class="bg-white dark:bg-slate-900 px-1 -ml-6">0.6</span></div>
+<div class="border-b border-slate-100 dark:border-slate-800 w-full h-0 flex items-center"><span class="bg-white dark:bg-slate-900 px-1 -ml-6">0.4</span></div>
+<div class="border-b border-slate-100 dark:border-slate-800 w-full h-0 flex items-center"><span class="bg-white dark:bg-slate-900 px-1 -ml-6">0.2</span></div>
+</div>
+<div class="w-full h-full absolute inset-0 pt-4 pb-6 px-4">
+<svg class="w-full h-full overflow-visible z-10 relative stroke-primary fill-primary/10" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 Q10,75 20,60 T40,50 T60,30 T80,35 T100,10" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="M0,80 Q10,75 20,60 T40,50 T60,30 T80,35 T100,10 L100,100 L0,100 Z" stroke="none"></path>
+<circle class="fill-white dark:fill-slate-800 stroke-primary" cx="20" cy="60" r="1.5" stroke-width="1.5" vector-effect="non-scaling-stroke"></circle>
+<circle class="fill-white dark:fill-slate-800 stroke-primary" cx="40" cy="50" r="1.5" stroke-width="1.5" vector-effect="non-scaling-stroke"></circle>
+<circle class="fill-white dark:fill-slate-800 stroke-primary" cx="60" cy="30" r="1.5" stroke-width="1.5" vector-effect="non-scaling-stroke"></circle>
+<circle class="fill-white dark:fill-slate-800 stroke-primary" cx="80" cy="35" r="1.5" stroke-width="1.5" vector-effect="non-scaling-stroke"></circle>
+<circle class="fill-primary stroke-white dark:stroke-slate-900" cx="100" cy="10" r="2" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+</svg>
+</div>
+</div>
+<div class="flex justify-between text-xs text-slate-500 mt-2 px-4">
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-gradient-to-br from-primary/10 to-transparent dark:from-primary/5 dark:to-slate-900/60 rounded-xl border border-primary/20 shadow-sm overflow-hidden h-full flex flex-col">
+<div class="px-6 py-4 border-b border-primary/10 flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold">AI Recommended Actions</h2>
+</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<div class="bg-white dark:bg-slate-800/80 p-4 rounded-lg border-l-4 border-blue-500 shadow-sm">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-blue-500 mt-0.5">water_drop</span>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Increase Irrigation</h3>
+<p class="text-slate-600 dark:text-slate-400 text-xs mt-1">Sector B4 shows signs of thermal stress. Increase water supply by 15% for the next 48 hours.</p>
+<button class="text-blue-500 text-xs font-bold mt-2 hover:underline">Apply Preset</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800/80 p-4 rounded-lg border-l-4 border-red-500 shadow-sm">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-red-500 mt-0.5">bug_report</span>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Pesticide Application</h3>
+<p class="text-slate-600 dark:text-slate-400 text-xs mt-1">Targeted application needed in North Field due to localized NDVI drop indicating possible pest damage.</p>
+<button class="text-red-500 text-xs font-bold mt-2 hover:underline">Schedule Drone</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800/80 p-4 rounded-lg border-l-4 border-primary shadow-sm opacity-70">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">compost</span>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100 text-sm">Optimal Nitrogen Level</h3>
+<p class="text-slate-600 dark:text-slate-400 text-xs mt-1">East field is showing excellent response to last week's fertilization. No action needed.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-primary/5 border-t border-primary/10 text-center">
+<p class="text-xs text-slate-500 dark:text-slate-400">Analysis updated 14 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

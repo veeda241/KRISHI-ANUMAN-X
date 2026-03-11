@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartFarm - Livestock Monitoring Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #13ec1344; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-slate-950">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">potted_plant</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">SmartFarm</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500">grid_view</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-slate-900 dark:text-white border-l-4 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-primary">pets</span>
+<span class="font-bold">Livestock</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500">map</span>
+<span class="font-medium">Pastures</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500">health_and_safety</span>
+<span class="font-medium">Health Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500">bar_chart</span>
+<span class="font-medium">Analytics</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="bg-primary/5 rounded-xl p-4">
+<p class="text-xs font-semibold text-slate-500 uppercase mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-sm">Gateways Online</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md flex items-center justify-between px-8 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold">Livestock Overview</h2>
+<div class="hidden md:flex bg-slate-100 dark:bg-slate-900 rounded-full px-4 py-1 text-sm text-slate-500 gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">thermostat</span> 24°C</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">water_drop</span> 62% Hum</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full cursor-pointer relative">
+                            notifications
+                            <span class="absolute top-2 right-2 size-2 bg-red-500 border-2 border-white dark:border-slate-950 rounded-full"></span>
+</span>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">James Wilson</p>
+<p class="text-xs text-slate-500">Farm Manager</p>
+</div>
+<div class="size-10 rounded-full bg-slate-200 overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="Portrait of farm manager James Wilson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7tUGGio-FLRw9vHZ2qt16e5mJR6PhaWIbilXd7_Klv9T118-KaT5iyUZKgEUPhE-28bXXtU8JhFQv85fGpAg6TVNgCDYoAPEMHy8n2n-iRut6f06d99-aDQEE4cU6oFOjDDBHswjRVtb2NdnItDKF6r9s6ZWZXEH2xPb2lnocKmBrEfFxJvHR1FVunsAESQ0u55ukRPzLAzGc-xStTfSCTspz7rIU0kVTWEZvoMl7XEWC-OW4NU5wRZz5QGCZ4Xkbs9wEhw39FNg"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<!-- Status Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<p class="text-slate-500 text-sm font-medium">Total Livestock</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold">1,240</h3>
+<span class="text-primary text-sm font-bold flex items-center bg-primary/10 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs">trending_up</span> 2.4%
+                            </span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm border-l-4 border-l-primary">
+<p class="text-slate-500 text-sm font-medium">Healthy</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-primary">1,182</h3>
+<span class="text-slate-400 text-sm">95.3%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm border-l-4 border-l-amber-400">
+<p class="text-slate-500 text-sm font-medium">Under Observation</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-amber-500">42</h3>
+<span class="text-amber-500 text-sm font-bold flex items-center bg-amber-50 px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-xs">warning</span> 5 New
+                            </span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm border-l-4 border-l-red-500">
+<p class="text-slate-500 text-sm font-medium">Critical Alerts</p>
+<div class="flex items-end justify-between mt-2">
+<h3 class="text-3xl font-bold text-red-500">16</h3>
+<span class="animate-pulse flex h-2 w-2 rounded-full bg-red-500"></span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Real-Time Map & Heatmap -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[500px]">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<div>
+<h3 class="font-bold text-lg">Global Field GPS</h3>
+<p class="text-sm text-slate-500">Real-time herd locations and pasture health</p>
+</div>
+<div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold bg-white dark:bg-slate-900 rounded-md shadow-sm">Satellite</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">Grazing Heatmap</button>
+</div>
+</div>
+<div class="flex-1 relative bg-slate-200">
+<img class="w-full h-full object-cover opacity-80" data-alt="Aerial drone view of green farm pastures with GPS overlay" data-location="Kansas Prairie Farm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5kLSiBhdk2dLdTqaKsligC_KSo4ADqj7sH-ckWcmaOmWamBA_m9X3KwoNQ2mVoxtf_LUyNeFJy5KgGz3ilaJBLlnByP600i5tL9XTJ61EceEKCDUk1mBuLHzHo1Yjh7Y6hKdlTrZLsVad0vClgp_q1l-m89npvq3voZCtnDjCJcXxh-GAcdZx6XNB2oJ1zw1Brg-K3OobuqjAuxM8tUsTkU-VkPozs31lcNcZ9yFKdqfHvOS8y2n_SRtb3tHvE4cDYiOe8Ams9KI"/>
+<!-- GPS Markers -->
+<div class="absolute top-1/4 left-1/3 group">
+<div class="relative">
+<div class="size-6 bg-primary rounded-full border-4 border-white shadow-xl animate-bounce"></div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-3 py-1 rounded-lg shadow-xl whitespace-nowrap border border-slate-100 dark:border-slate-700">
+<p class="text-xs font-bold">North Pasture (Herd A)</p>
+<p class="text-[10px] text-primary">420 Animals • Healthy</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 group">
+<div class="relative">
+<div class="size-6 bg-amber-400 rounded-full border-4 border-white shadow-xl"></div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-3 py-1 rounded-lg shadow-xl whitespace-nowrap border border-slate-100 dark:border-slate-700">
+<p class="text-xs font-bold">Nursery (Section B)</p>
+<p class="text-[10px] text-amber-500">120 Animals • 3 Obser.</p>
+</div>
+</div>
+</div>
+<!-- Heatmap Overlay Simulation -->
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+<div class="absolute top-20 right-20 size-40 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-40 left-60 size-32 bg-primary/30 rounded-full blur-3xl"></div>
+</div>
+</div>
+<!-- Individual Monitoring List -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="p-6 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+<h3 class="font-bold text-lg">Animal Vitals &amp; AI Detection</h3>
+<div class="flex gap-2">
+<input class="text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary" placeholder="Search ID..." type="text"/>
+<button class="bg-primary text-white p-2 rounded-lg"><span class="material-symbols-outlined text-sm">filter_list</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="text-left py-4 px-6 text-xs font-bold text-slate-500 uppercase">Animal ID</th>
+<th class="text-left py-4 px-6 text-xs font-bold text-slate-500 uppercase">Heart Rate</th>
+<th class="text-left py-4 px-6 text-xs font-bold text-slate-500 uppercase">Temp</th>
+<th class="text-left py-4 px-6 text-xs font-bold text-slate-500 uppercase">Activity</th>
+<th class="text-left py-4 px-6 text-xs font-bold text-slate-500 uppercase">AI Diagnosis</th>
+<th class="text-right py-4 px-6 text-xs font-bold text-slate-500 uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 font-bold">#Cow-8921</td>
+<td class="py-4 px-6">72 bpm</td>
+<td class="py-4 px-6">38.5°C</td>
+<td class="py-4 px-6">
+<div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</td>
+<td class="py-4 px-6 text-slate-500 italic">Normal Behavior</td>
+<td class="py-4 px-6 text-right">
+<span class="px-2 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold">HEALTHY</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 font-bold">#Cow-4112</td>
+<td class="py-4 px-6 text-red-500 font-medium">88 bpm</td>
+<td class="py-4 px-6 text-red-500 font-medium">40.1°C</td>
+<td class="py-4 px-6">
+<div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[30%]"></div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="flex items-center gap-1 text-red-600 font-bold text-sm">
+<span class="material-symbols-outlined text-sm">psychiatry</span> Possible Lameness
+                                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="px-2 py-1 rounded-full bg-red-100 text-red-600 text-[10px] font-bold">CRITICAL</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 font-bold">#Cow-3029</td>
+<td class="py-4 px-6">65 bpm</td>
+<td class="py-4 px-6">38.8°C</td>
+<td class="py-4 px-6">
+<div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="bg-amber-400 h-full w-[45%]"></div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="flex items-center gap-1 text-amber-600 font-bold text-sm">
+<span class="material-symbols-outlined text-sm">grass</span> Low Grazing Activity
+                                                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="px-2 py-1 rounded-full bg-amber-100 text-amber-600 text-[10px] font-bold">OBSERVE</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Alerts & Rotational Strategy -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Urgent Alerts Panel -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="font-bold text-lg flex items-center justify-between">
+                                    Urgent Alerts
+                                    <span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full">3 New</span>
+</h3>
+</div>
+<div class="p-4 space-y-4">
+<div class="bg-red-50 dark:bg-red-950/30 p-4 rounded-xl border border-red-100 dark:border-red-900 flex gap-4">
+<div class="size-10 rounded-full bg-red-500 flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined">gpp_maybe</span>
+</div>
+<div>
+<p class="font-bold text-sm text-red-800 dark:text-red-400">Geofence Breach</p>
+<p class="text-xs text-red-600 dark:text-red-500/80 mt-1">#Cow-1044 exited the North Perimeter 5 mins ago.</p>
+<button class="mt-2 text-xs font-bold text-red-700 underline">Track Real-time</button>
+</div>
+</div>
+<div class="bg-amber-50 dark:bg-amber-950/30 p-4 rounded-xl border border-amber-100 dark:border-amber-900 flex gap-4">
+<div class="size-10 rounded-full bg-amber-500 flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined">battery_alert</span>
+</div>
+<div>
+<p class="font-bold text-sm text-amber-800 dark:text-amber-400">Low Sensor Battery</p>
+<p class="text-xs text-amber-600 dark:text-amber-500/80 mt-1">Gateway Hub #04 is at 5% battery. Needs manual swap.</p>
+</div>
+</div>
+</div>
+<button class="p-4 text-center text-slate-500 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors rounded-b-2xl">VIEW ALL HISTORY</button>
+</div>
+<!-- Pasture Rotation Optimizer -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6">
+<h3 class="font-bold text-lg mb-4">Rotation Optimizer</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-slate-500 font-medium">East Meadow Grazing Load</span>
+<span class="font-bold text-red-500">88%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-red-500 rounded-full" style="width: 88%;"></div>
+</div>
+<p class="text-[10px] text-red-400 mt-2 font-medium">Recommend moving Herd B to South Valley in 24h</p>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-slate-500 font-medium">South Valley Recovery</span>
+<span class="font-bold text-primary">92%</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-primary rounded-full" style="width: 92%;"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2">Optimal biomass level reached for re-introduction</p>
+</div>
+<div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+<button class="w-full py-3 bg-primary/20 text-slate-900 dark:text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-primary/30 transition-all">
+<span class="material-symbols-outlined text-sm">smart_toy</span> Run AI Simulation
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Mini Health Trends -->
+<div class="bg-gradient-to-br from-primary/80 to-emerald-600 rounded-2xl p-6 text-white shadow-lg shadow-primary/20">
+<p class="text-white/80 text-sm font-medium">Weekly Health Index</p>
+<h4 class="text-3xl font-bold mt-1">98.2 <span class="text-sm font-normal text-white/60">/ 100</span></h4>
+<div class="mt-6 flex items-end gap-2 h-16">
+<div class="bg-white/30 w-full rounded-t-sm" style="height: 60%"></div>
+<div class="bg-white/30 w-full rounded-t-sm" style="height: 75%"></div>
+<div class="bg-white/30 w-full rounded-t-sm" style="height: 65%"></div>
+<div class="bg-white/30 w-full rounded-t-sm" style="height: 85%"></div>
+<div class="bg-white/30 w-full rounded-t-sm" style="height: 70%"></div>
+<div class="bg-white w-full rounded-t-sm" style="height: 95%"></div>
+<div class="bg-white/50 w-full rounded-t-sm" style="height: 90%"></div>
+</div>
+<p class="text-[10px] text-white/70 mt-4 text-center">Data refreshed 1 minute ago</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

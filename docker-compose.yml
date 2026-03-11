@@ -1,0 +1,33 @@
+# ──────────────────────────────────────────────────────────────
+# AgriPulse AI — Full Stack (One-Command Start)
+# docker-compose up --build
+# ──────────────────────────────────────────────────────────────
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: agripulse-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY:-}
+      - FLASK_ENV=production
+    volumes:
+      - ./data:/app/data
+      - ./static/uploads:/app/static/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/sensor-data"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: agripulse-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped

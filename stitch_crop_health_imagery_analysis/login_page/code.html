@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriPulse - Modern AI Agriculture Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .checkbox-custom:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<div class="flex min-h-screen flex-col lg:flex-row">
+<!-- Left Section: Branding & Imagery -->
+<div class="relative hidden w-full lg:flex lg:w-1/2 xl:w-2/3 bg-background-dark overflow-hidden">
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="High-tech greenhouse with smart irrigation system" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCH7ofuZvqUlSJUGpM0gRJjWATbWJttBjpcxnEci6LR3gwStSA8iuVF2O4JKA9gi2HInXD4OSxt5F96fmjWY2ZBYOiwLDtcTihSYoANKNAXIs624ks0Jw4elz5CEZIqFZHMNx9VSYBK0qxUcWYGtUzc6dcFljNk-_wOe3K7AnYgzuwI6UJcYeRU-WN4HDnLprid3mwG8c1h0GizU0aM5J6GeWsc71jijEHX-O1JVP74m4S1Ca_c0FTex3DbToIE0q0mMEvdYT8wZM4')"></div>
+<div class="relative z-20 flex h-full w-full flex-col justify-between p-12 text-white">
+<div class="flex items-center gap-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-background-dark">
+<span class="material-symbols-outlined font-bold">potted_plant</span>
+</div>
+<span class="text-2xl font-bold tracking-tight">AgriPulse</span>
+</div>
+<div class="max-w-xl">
+<h1 class="mb-6 text-5xl font-bold leading-tight">The Future of Sustainable Farming is AI-Powered</h1>
+<p class="text-lg text-slate-200">Harness real-time crop analytics, predictive soil health monitoring, and automated precision irrigation from a single dashboard.</p>
+<div class="mt-12 flex gap-8">
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-primary">24%</span>
+<span class="text-sm text-slate-300">Yield Increase</span>
+</div>
+<div class="flex flex-col border-l border-white/20 pl-8">
+<span class="text-3xl font-bold text-primary">35%</span>
+<span class="text-sm text-slate-300">Water Saved</span>
+</div>
+<div class="flex flex-col border-l border-white/20 pl-8">
+<span class="text-3xl font-bold text-primary">12k+</span>
+<span class="text-sm text-slate-300">Active Farms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Section: Login Form -->
+<div class="flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-12 lg:w-1/2 xl:w-1/3 bg-background-light dark:bg-background-dark">
+<div class="w-full max-w-md space-y-8">
+<div class="lg:hidden flex justify-center mb-8">
+<div class="flex items-center gap-2">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-background-dark">
+<span class="material-symbols-outlined font-bold">potted_plant</span>
+</div>
+<span class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">AgriPulse</span>
+</div>
+</div>
+<div class="text-center lg:text-left">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Welcome back</h2>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Please enter your details to access your dashboard</p>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<button class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="" class="h-5 w-5" data-alt="Google logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkUiW7dRvQqncoOm-CEpWpRK8CHQp_JzXem9I4OY9bIpb8yRovTHz96K_0GV_AL34dK6Yn9ReLmyMHexkiA4RmFvMaO6TMC-03DEmB-iP7oyiVkY0wS4xXLYVsQScdOtzB8rWdGVM073RTZd9V-WvUflQ6Dz5PWYBiWuF7tIWz3zMiztQnDb2yxjlUJLLonKO9rwH5RdPdMPlTUYnzobjTqr8ZXA2S1PL3YPwsWVLgMju8rnOheVDYKBft0WYQjSqvOOjrMiDtK4I"/>
+                        Google
+                    </button>
+<button class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="" class="h-5 w-5" data-alt="Microsoft logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBF7U-ym1TI76aYZbb4lRZa9geCH5mV9oWcORZoZ0JJttNtFcV_01jHCSbk9GgkInQpCaDZk_BscFOSYuhNHX3J1g-0BuM0GGtaBY6OSBo1yWtmGMhKM3ld0iow54q_xsHhLjcfVCpUq6FJ1Cxrr4NBJfEfxFXYwYRa8jQwkh2dfQGOrbBsK7-pUyYd2AmZfi8IHemaYM5See4L-XZXFjEkJWcVcpU1EIy-4zoKzAEgymVfP4G0WbtnetOhBng8RgFz7CNsxrmHlw"/>
+                        Microsoft
+                    </button>
+</div>
+<div class="relative my-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-background-light dark:bg-background-dark px-2 text-slate-500">Or continue with email</span>
+</div>
+</div>
+<form class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5" for="email">Email address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+<input autocomplete="email" class="block w-full rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3 pl-11 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-primary/20 transition-all sm:text-sm" id="email" name="email" placeholder="farmer@agripulse.ai" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="password">Password</label>
+<a class="text-sm font-semibold text-primary hover:text-primary/80" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+<input autocomplete="current-password" class="block w-full rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3 pl-11 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-primary focus:ring-primary/20 transition-all sm:text-sm" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div class="flex items-center">
+<input class="checkbox-custom h-4 w-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-primary focus:ring-primary focus:ring-offset-0" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-slate-600 dark:text-slate-400" for="remember-me">Remember me for 30 days</label>
+</div>
+<button class="flex w-full justify-center rounded-xl bg-primary px-4 py-3 text-sm font-bold text-background-dark shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all" type="submit">
+                        Sign In to AgriPulse
+                    </button>
+</form>
+<p class="text-center text-sm text-slate-600 dark:text-slate-400 mt-6">
+                    New to AgriPulse? 
+                    <a class="font-semibold text-primary hover:text-primary/80" href="#">Start your 14-day free trial</a>
+</p>
+</div>
+<div class="mt-10 border-t border-slate-200 dark:border-slate-800 pt-6">
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-xs text-slate-500 dark:text-slate-500">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span>SOC2 Type II Certified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span>End-to-end encrypted</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>
