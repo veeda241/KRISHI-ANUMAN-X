@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getCropRecommendation, getSensorData } from '../services/api'
-import { getPreference } from '../services/offline'
-import { t } from '../services/voice'
+import { useLang } from '../services/LanguageContext'
 
 // Dictionary of crop emojis to make UI more visceral
 const CROP_ICONS = {
@@ -11,7 +10,7 @@ const CROP_ICONS = {
 }
 
 export default function CropRecommendationPage() {
-    const lang = getPreference('lang', 'en')
+    const { t } = useLang()
     const [loading, setLoading] = useState(false)
     const [result, setResult] = useState(null)
 
@@ -93,10 +92,10 @@ export default function CropRecommendationPage() {
                 <div className="flex items-center gap-3">
                     <span className="text-3xl">🌱</span>
                     <div>
-                        <h1 className="text-lg font-black text-slate-900 dark:text-white">Smart Crop Recommender</h1>
+                        <h1 className="text-lg font-black text-slate-900 dark:text-white">{t('smart_crop_recommender')}</h1>
                         <p className="text-xs text-slate-500 flex items-center gap-1">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            Live sensor sync active
+                            {t('live_sensor_sync')}
                         </p>
                     </div>
                 </div>
@@ -111,13 +110,13 @@ export default function CropRecommendationPage() {
                             <div className="bg-primary/10 border-2 border-primary rounded-2xl p-6 text-center shadow-lg relative overflow-hidden">
                                 <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
                                 <h3 className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-2 uppercase tracking-wide">
-                                    Best Crop for your Field
+                                    {t('best_crop_field')}
                                 </h3>
                                 <div className="text-7xl mb-4 bounce-animation">
                                     {getCropIcon(result.crop)}
                                 </div>
                                 <h2 className="text-4xl font-black text-slate-900 dark:text-white capitalize mb-1">
-                                    {result.crop}
+                                    {t(result.crop)}
                                 </h2>
                                 <div className="mt-4 inline-flex items-center gap-2 bg-white dark:bg-slate-800 rounded-lg px-3 py-1.5 shadow-sm text-xs">
                                     <span className="text-primary font-bold">🤖 {result.model}</span>
@@ -136,7 +135,7 @@ export default function CropRecommendationPage() {
                 <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-3 flex gap-3">
                     <span className="text-xl">💡</span>
                     <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed font-medium">
-                        These values are auto-filled from your live field sensors. You can adjust them manually to test "what-if" scenarios for future seasons.
+                        {t('sensor_prefill_note')}
                     </p>
                 </div>
 
@@ -145,21 +144,21 @@ export default function CropRecommendationPage() {
 
                     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                         <h3 className="font-bold text-sm mb-3 text-slate-900 dark:text-white flex items-center gap-2">
-                            🧪 Soil Nutrients (NPK)
+                            {t('soil_nutrients')}
                         </h3>
                         <div className="grid grid-cols-3 gap-3">
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Nitrogen (N)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">{t('nitrogen')}</label>
                                 <input type="number" name="nitrogen" value={inputs.nitrogen} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" placeholder="0 - 140" />
                             </div>
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Phosphorus (P)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">{t('phosphorus')}</label>
                                 <input type="number" name="phosphorus" value={inputs.phosphorus} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" placeholder="0 - 145" />
                             </div>
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Potassium (K)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">{t('potassium')}</label>
                                 <input type="number" name="potassium" value={inputs.potassium} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" placeholder="0 - 205" />
                             </div>
@@ -168,26 +167,26 @@ export default function CropRecommendationPage() {
 
                     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                         <h3 className="font-bold text-sm mb-3 text-slate-900 dark:text-white flex items-center gap-2">
-                            🌤️ Environmental Factors
+                            {t('env_factors')}
                         </h3>
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">🌡️ Temp (°C)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">🌡️ {t('temperature')}</label>
                                 <input type="number" step="0.1" name="temperature" value={inputs.temperature} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" />
                             </div>
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">💦 Humidity (%)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">💦 {t('humidity')}</label>
                                 <input type="number" step="0.1" name="humidity" value={inputs.humidity} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" />
                             </div>
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">⚗️ Soil pH</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">{t('soil_ph_label')}</label>
                                 <input type="number" step="0.1" name="ph" value={inputs.ph} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" />
                             </div>
                             <div>
-                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">🌧️ Rainfall (mm)</label>
+                                <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center gap-1">🌧️ {t('rainfall')}</label>
                                 <input type="number" step="0.1" name="rainfall" value={inputs.rainfall} onChange={handleChange}
                                     className="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm p-2.5 outline-none focus:ring-2 focus:ring-primary" />
                             </div>
@@ -209,7 +208,7 @@ export default function CropRecommendationPage() {
                     {loading ? (
                         <div className="w-6 h-6 border-2 border-slate-900 border-t-transparent rounded-full animate-spin" />
                     ) : (
-                        <>🤖 Ask AI For Recommendation</>
+                        <>{t('ask_ai')}</>
                     )}
                 </button>
             </div>

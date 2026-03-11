@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { getFieldAnalysis, getSensorData } from '../services/api'
+import { useLang } from '../services/LanguageContext'
 
 export default function CropHealthPage() {
+    const { t } = useLang()
     const [fieldData, setFieldData] = useState(null)
     const [sensorData, setSensorData] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -39,9 +41,9 @@ export default function CropHealthPage() {
             <div className="flex items-center justify-center h-full">
                 <div className="bg-rose-50 border border-rose-200 rounded-xl p-8 max-w-md text-center">
                     <span className="material-symbols-outlined text-rose-500 text-4xl mb-4">cloud_off</span>
-                    <h3 className="text-lg font-bold text-rose-800 mb-2">Backend Not Connected</h3>
+                    <h3 className="text-lg font-bold text-rose-800 mb-2">{t('backend_not_connected')}</h3>
                     <p className="text-rose-600 text-sm mb-4">{error}</p>
-                    <button onClick={() => { setLoading(true); fetchData(); }} className="bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-bold">Retry</button>
+                    <button onClick={() => { setLoading(true); fetchData(); }} className="bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-bold">{t('retry')}</button>
                 </div>
             </div>
         )
@@ -64,10 +66,10 @@ export default function CropHealthPage() {
                 <div className="flex flex-wrap justify-between gap-3 mb-6">
                     <div>
                         <h1 className="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-tight">
-                            Crop Health &amp; Vegetation Analysis
+                            {t('crop_health_title')}
                         </h1>
                         <p className="text-slate-600 dark:text-slate-400 text-lg font-normal">
-                            Live vegetation indices from multispectral sensor data across {fieldData.length} zones.
+                            {t('veg_indices_desc')} {fieldData.length} {t('zone')}.
                         </p>
                     </div>
                 </div>
@@ -77,21 +79,21 @@ export default function CropHealthPage() {
                         {/* Zone Cards with live NDVI data */}
                         <div className="bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/80">
-                                <h2 className="text-slate-900 dark:text-slate-100 text-xl font-bold">Zone Vegetation Indices</h2>
+                                <h2 className="text-slate-900 dark:text-slate-100 text-xl font-bold">{t('zone_veg_indices')}</h2>
                                 <div className="flex gap-2">
-                                    <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold border border-primary/20">LIVE</span>
+                                    <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold border border-primary/20">{t('live').toUpperCase()}</span>
                                 </div>
                             </div>
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead className="bg-slate-50 dark:bg-slate-800/50">
                                         <tr>
-                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Zone</th>
-                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">NDVI</th>
+                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('zone')}</th>
+                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('ndvi')}</th>
                                             <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">GNDVI</th>
                                             <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">EVI</th>
                                             <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">LAI</th>
-                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Health</th>
+                                            <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('health')}</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -154,7 +156,7 @@ export default function CropHealthPage() {
                                 <div className="bg-primary/20 p-2 rounded-lg text-primary">
                                     <span className="material-symbols-outlined">smart_toy</span>
                                 </div>
-                                <h2 className="text-slate-900 dark:text-slate-100 text-xl font-bold">AI Recommendations</h2>
+                                <h2 className="text-slate-900 dark:text-slate-100 text-xl font-bold">{t('ai_recommendations')}</h2>
                             </div>
                             <div className="p-6 flex-1 flex flex-col gap-4 max-h-[700px] overflow-y-auto custom-scrollbar">
                                 {fieldData.map((zone, i) => (
@@ -172,7 +174,7 @@ export default function CropHealthPage() {
                                 ))}
                             </div>
                             <div className="p-4 bg-primary/5 border-t border-primary/10 text-center">
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Based on real vegetation index analysis</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{t('based_on_analysis')}</p>
                             </div>
                         </div>
 
@@ -181,7 +183,7 @@ export default function CropHealthPage() {
                             <div className="bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
                                 <h3 className="font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2">
                                     <span className="material-symbols-outlined text-primary">monitoring</span>
-                                    Live Crop Vitals
+                                    {t('live_crop_vitals')}
                                 </h3>
                                 <div className="space-y-3">
                                     <div className="flex justify-between items-center text-sm">
@@ -193,15 +195,15 @@ export default function CropHealthPage() {
                                         <span className="font-bold">{sensorData.crop.gndvi}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-sm">
-                                        <span className="text-slate-500">Chlorophyll</span>
+                                        <span className="text-slate-500">{t('chlorophyll')}</span>
                                         <span className="font-bold">{sensorData.crop.chlorophyll_content} µg/cm²</span>
                                     </div>
                                     <div className="flex justify-between items-center text-sm">
-                                        <span className="text-slate-500">Water Stress</span>
+                                        <span className="text-slate-500">{t('water_stress')}</span>
                                         <span className={`font-bold ${sensorData.crop.water_stress_index > 0.5 ? 'text-red-500' : 'text-primary'}`}>{sensorData.crop.water_stress_index}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-sm">
-                                        <span className="text-slate-500">Canopy Temp</span>
+                                        <span className="text-slate-500">{t('canopy_temp')}</span>
                                         <span className="font-bold">{sensorData.crop.canopy_temperature}°C</span>
                                     </div>
                                 </div>

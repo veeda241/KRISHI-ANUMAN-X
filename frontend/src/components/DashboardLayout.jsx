@@ -1,30 +1,32 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import { LANGUAGES, t, speakText, stopSpeaking, isSpeaking } from '../services/voice'
-import { getPreference, savePreference, isOnline } from '../services/offline'
-
-const navItems = [
-    { path: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
-    { path: '/disease-detection', icon: 'search', label: '🔬 Disease Scanner' },
-    { path: '/crop-recommendation', icon: 'compost', label: '🌱 Smart Crop Check', highlight: true },
-    { path: '/crop-health', icon: 'monitoring', label: 'Crop Health' },
-    { path: '/pest-control', icon: 'bug_report', label: 'Pest Control', badge: 3 },
-    { path: '/sensors', icon: 'sensors', label: 'Sensors' },
-    { path: '/yield-prediction', icon: 'trending_up', label: 'Yield & Profit' },
-]
-
-const bottomNav = [
-    { path: '#', icon: 'settings', label: 'Settings' },
-    { path: '#', icon: 'help', label: 'Support' },
-]
+import { LANGUAGES, speakText, stopSpeaking, isSpeaking } from '../services/voice'
+import { isOnline } from '../services/offline'
+import { useLang } from '../services/LanguageContext'
 
 export default function DashboardLayout() {
     const location = useLocation()
+    const { lang, setLang, t } = useLang()
     const [sidebarOpen, setSidebarOpen] = useState(true)
-    const [lang, setLang] = useState(() => getPreference('lang', 'en'))
     const [showLangPicker, setShowLangPicker] = useState(false)
     const [speaking, setSpeaking] = useState(false)
     const [online, setOnline] = useState(isOnline())
+
+    const navItems = [
+        { path: '/dashboard', icon: 'dashboard', label: t('dashboard') },
+        { path: '/disease-detection', icon: 'search', label: t('disease_scanner') },
+        { path: '/crop-recommendation', icon: 'compost', label: t('smart_crop_check'), highlight: true },
+        { path: '/crop-health', icon: 'monitoring', label: t('crop_health') },
+        { path: '/pest-control', icon: 'bug_report', label: t('pest_control'), badge: 3 },
+        { path: '/sensors', icon: 'sensors', label: t('sensors') },
+        { path: '/yield-prediction', icon: 'trending_up', label: t('yield_profit') },
+        { path: '/roi-calculator', icon: 'calculate', label: t('roi_calculator') }
+    ]
+
+    const bottomNav = [
+        { path: '#', icon: 'settings', label: t('settings') },
+        { path: '#', icon: 'help', label: t('support') },
+    ]
 
     // Monitor online status
     useEffect(() => {
@@ -46,7 +48,6 @@ export default function DashboardLayout() {
 
     const changeLang = (code) => {
         setLang(code)
-        savePreference('lang', code)
         setShowLangPicker(false)
     }
 
@@ -87,8 +88,8 @@ export default function DashboardLayout() {
                             />
                             {sidebarOpen && (
                                 <div className="flex flex-col overflow-hidden">
-                                    <h3 className="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">Farmer</h3>
-                                    <p className="text-slate-500 dark:text-slate-400 text-xs truncate">Premium Plan</p>
+                                    <h3 className="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">{t('farmer')}</h3>
+                                    <p className="text-slate-500 dark:text-slate-400 text-xs truncate">{t('premium_plan')}</p>
                                 </div>
                             )}
                         </div>
@@ -129,7 +130,7 @@ export default function DashboardLayout() {
                             className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg h-10 bg-primary text-slate-900 text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors"
                         >
                             <span className="material-symbols-outlined text-[20px]">add</span>
-                            {sidebarOpen && <span>Add New Field</span>}
+                            {sidebarOpen && <span>{t('add_new_field')}</span>}
                         </NavLink>
                         <nav className="flex flex-col gap-1">
                             {bottomNav.map((item, idx) => (
@@ -163,7 +164,7 @@ export default function DashboardLayout() {
                                 <span className="material-symbols-outlined text-slate-500 dark:text-slate-400 mr-2">search</span>
                                 <input
                                     className="w-full bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 p-0"
-                                    placeholder="Search fields, alerts, or data..."
+                                    placeholder={t('search_placeholder')}
                                     type="text"
                                 />
                             </div>
@@ -191,13 +192,13 @@ export default function DashboardLayout() {
                         <button onClick={handleSpeakAll}
                             className={`min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold active:scale-90 transition-transform ${speaking ? 'bg-red-500 text-white animate-pulse' : 'bg-primary/10 text-primary'}`}>
                             <span className="material-symbols-outlined text-xl">{speaking ? 'stop' : 'record_voice_over'}</span>
-                            {speaking ? t('stop_speaking', lang) : t('speak', lang)}
+                            {speaking ? t('stop_speaking') : t('speak')}
                         </button>
                         <div className="relative flex justify-center">
                             <button onClick={() => setShowLangPicker(!showLangPicker)}
                                 className="w-full min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform">
                                 <span className="text-xl">{LANGUAGES.find(l => l.code === lang)?.flag || '🌐'}</span>
-                                {t('language', lang)}
+                                {t('language')}
                             </button>
                             {showLangPicker && (
                                 <div className="absolute bottom-[110%] left-0 sm:left-auto sm:right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[100] py-2 w-56 max-h-80 overflow-y-auto">
@@ -215,11 +216,11 @@ export default function DashboardLayout() {
                         <button onClick={() => window.location.reload()}
                             className="min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform">
                             <span className="material-symbols-outlined text-xl">refresh</span>
-                            Refresh
+                            {t('refresh')}
                         </button>
                         <button className="min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform relative">
                             <span className="material-symbols-outlined text-xl">{online ? 'wifi' : 'wifi_off'}</span>
-                            {online ? 'Online' : 'Offline'}
+                            {online ? t('online') : t('offline')}
                             <span className={`absolute top-1 right-1 w-2 h-2 rounded-full ${online ? 'bg-green-500' : 'bg-red-500'}`} />
                         </button>
                     </div>

@@ -1,14 +1,14 @@
 import { useState, useRef } from 'react'
 import { analyzeDiseaseImage } from '../services/api'
-import { speakText, t } from '../services/voice'
-import { getPreference } from '../services/offline'
+import { speakText } from '../services/voice'
+import { useLang } from '../services/LanguageContext'
 
 export default function DiseaseDetectionPage() {
     const [preview, setPreview] = useState(null)
     const [result, setResult] = useState(null)
     const [analyzing, setAnalyzing] = useState(false)
     const fileInputRef = useRef(null)
-    const lang = getPreference('lang', 'en')
+    const { lang, t } = useLang()
 
     const handleFile = async (e) => {
         const file = e.target.files[0]
@@ -39,8 +39,8 @@ export default function DiseaseDetectionPage() {
                 <div className="flex items-center gap-3">
                     <span className="text-3xl">🔬</span>
                     <div>
-                        <h1 className="text-lg font-black text-slate-900 dark:text-white">Plant Disease Scanner</h1>
-                        <p className="text-xs text-slate-500">Take or upload a photo of your crop leaf</p>
+                        <h1 className="text-lg font-black text-slate-900 dark:text-white">{t('plant_disease_scanner')}</h1>
+                        <p className="text-xs text-slate-500">{t('take_upload_photo')}</p>
                     </div>
                 </div>
             </div>
@@ -58,20 +58,20 @@ export default function DiseaseDetectionPage() {
                                 <span className="text-5xl">📸</span>
                             </div>
                             <div className="text-center">
-                                <p className="text-lg font-black text-slate-900 dark:text-white">Scan Your Crop Leaf</p>
-                                <p className="text-sm text-slate-500">Take a photo or choose from gallery</p>
+                                <p className="text-lg font-black text-slate-900 dark:text-white">{t('scan_your_crop')}</p>
+                                <p className="text-sm text-slate-500">{t('take_photo_gallery')}</p>
                             </div>
                         </button>
 
                         {/* Step-by-step guide (comic-strip style) */}
                         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
-                            <h3 className="font-bold text-sm mb-3 flex items-center gap-2">📖 How to Get Best Results</h3>
+                            <h3 className="font-bold text-sm mb-3 flex items-center gap-2">📖 {t('how_to_best_results')}</h3>
                             <div className="space-y-2">
                                 {[
-                                    { step: 1, icon: '🌿', text: 'Pick a leaf showing symptoms (yellow spots, curling, brown patches)' },
-                                    { step: 2, icon: '☀️', text: 'Take photo in natural daylight — avoid shadows and flash' },
-                                    { step: 3, icon: '📱', text: 'Hold phone 15-20 cm from the leaf. Fill the frame with the leaf.' },
-                                    { step: 4, icon: '🔍', text: 'Our AI will identify the disease and suggest treatment in seconds' },
+                                    { step: 1, icon: '🌿', text: t('step1_text') || 'Pick a leaf showing symptoms' },
+                                    { step: 2, icon: '☀️', text: t('step2_text') || 'Take photo in natural daylight' },
+                                    { step: 3, icon: '📱', text: t('step3_text') || 'Hold phone 15-20 cm from the leaf' },
+                                    { step: 4, icon: '🔍', text: t('step4_text') || 'Our AI will identify the disease' },
                                 ].map(s => (
                                     <div key={s.step} className="flex items-start gap-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3">
                                         <div className="w-8 h-8 rounded-full bg-primary text-slate-900 flex items-center justify-center text-sm font-black shrink-0">
@@ -94,8 +94,8 @@ export default function DiseaseDetectionPage() {
                             {analyzing && (
                                 <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-3">
                                     <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-                                    <p className="text-white text-lg font-bold">Scanning leaf...</p>
-                                    <p className="text-white/70 text-sm">AI is analyzing the image</p>
+                                    <p className="text-white text-lg font-bold">{t('scanning_leaf')}</p>
+                                    <p className="text-white/70 text-sm">{t('ai_analyzing')}</p>
                                 </div>
                             )}
                         </div>
@@ -108,37 +108,37 @@ export default function DiseaseDetectionPage() {
                                     }`}>
                                     <div className={`px-4 py-2 text-white font-black text-sm ${result.confidence > 0.7 ? 'bg-red-600' : 'bg-amber-500'
                                         }`}>
-                                        {result.confidence > 0.7 ? '🔴 DISEASE DETECTED' : '🟡 POSSIBLE DISEASE'}
+                                        {result.confidence > 0.7 ? t('disease_detected') : t('possible_disease')}
                                     </div>
                                     <div className="p-4 bg-white dark:bg-slate-900">
                                         <div className="flex items-start gap-3 mb-3">
                                             <span className="text-4xl">🥀</span>
                                             <div>
-                                                <h3 className="text-xl font-black text-slate-900 dark:text-white">{result.disease || 'Unknown'}</h3>
+                                                <h3 className="text-xl font-black text-slate-900 dark:text-white">{t(result.disease) || t('unknown')}</h3>
                                                 <p className="text-sm text-slate-500 mt-1">
-                                                    Confidence: {((result.confidence || 0) * 100).toFixed(0)}% • Model: {result.model_used || 'CNN'}
+                                                    {t('confidence')}: {((result.confidence || 0) * 100).toFixed(0)}% • {t('model')}: {result.model_used || 'CNN'}
                                                 </p>
                                             </div>
                                         </div>
 
                                         {result.description && (
                                             <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-3 mb-3">
-                                                <p className="text-sm text-blue-800 dark:text-blue-300">{result.description}</p>
+                                                <p className="text-sm text-blue-800 dark:text-blue-300">{t(result.description)}</p>
                                             </div>
                                         )}
 
                                         {/* Treatment — agentic */}
                                         {result.remedy && (
                                             <div className="bg-primary/5 border-2 border-primary rounded-xl p-4">
-                                                <h4 className="font-black text-sm mb-2 flex items-center gap-2">💊 Treatment</h4>
-                                                <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">{result.remedy}</p>
+                                                <h4 className="font-black text-sm mb-2 flex items-center gap-2">{t('treatment')}</h4>
+                                                <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line">{t(result.remedy)}</p>
                                             </div>
                                         )}
 
                                         {result.prevention && (
                                             <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-3 mt-3">
-                                                <h4 className="font-black text-sm mb-1 flex items-center gap-2">🛡️ Prevention</h4>
-                                                <p className="text-sm text-green-800 dark:text-green-300">{result.prevention}</p>
+                                                <h4 className="font-black text-sm mb-1 flex items-center gap-2">{t('prevention')}</h4>
+                                                <p className="text-sm text-green-800 dark:text-green-300">{t(result.prevention)}</p>
                                             </div>
                                         )}
                                     </div>
@@ -149,14 +149,14 @@ export default function DiseaseDetectionPage() {
                         {result && !result.success && (
                             <div className="bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-center">
                                 <span className="text-4xl block mb-2">❌</span>
-                                <p className="text-red-700 font-bold">{result.error || 'Analysis failed'}</p>
+                                <p className="text-red-700 font-bold">{result.error || t('analysis_failed')}</p>
                             </div>
                         )}
 
                         {/* Reset */}
                         <button onClick={() => { setPreview(null); setResult(null); fileInputRef.current.value = '' }}
                             className="w-full min-h-[52px] bg-slate-100 dark:bg-slate-800 rounded-xl text-base font-bold active:scale-95 transition-transform">
-                            📸 Scan Another Leaf
+                            {t('scan_another')}
                         </button>
                     </div>
                 )}
@@ -166,7 +166,7 @@ export default function DiseaseDetectionPage() {
             <div className="bg-white dark:bg-slate-900 border-t-2 border-slate-200 dark:border-slate-800 px-4 py-3 shadow-2xl z-20 mt-auto">
                 <button onClick={() => fileInputRef.current?.click()}
                     className="w-full min-h-[56px] bg-primary text-slate-900 rounded-xl text-lg font-black flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg">
-                    📸 {preview ? 'Upload Another Photo' : 'Take Photo / Upload'}
+                    📸 {preview ? t('upload_another') : t('take_photo_upload')}
                 </button>
             </div>
         </div>

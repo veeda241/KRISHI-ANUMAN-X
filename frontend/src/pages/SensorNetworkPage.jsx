@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
 import { getSensorData, getHistoricalData } from '../services/api'
+import { useLang } from '../services/LanguageContext'
 
 export default function SensorNetworkPage() {
+    const { t } = useLang()
     const [sensorData, setSensorData] = useState(null)
     const [history, setHistory] = useState([])
     const [loading, setLoading] = useState(true)
+    const [activeTab, setActiveTab] = useState('all')
 
     const fetchData = async () => {
         try {
@@ -34,9 +37,9 @@ export default function SensorNetworkPage() {
             <div className="flex items-center justify-center h-full">
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-8 max-w-md text-center">
                     <span className="material-symbols-outlined text-amber-500 text-4xl mb-3">sensors_off</span>
-                    <h3 className="text-lg font-bold text-amber-800 mb-2">Sensor Backend Offline</h3>
-                    <p className="text-amber-600 text-sm">Start the Flask backend to see live sensor data.</p>
-                    <button onClick={() => { setLoading(true); fetchData() }} className="mt-4 bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-bold">Retry</button>
+                    <h3 className="text-lg font-bold text-amber-800 mb-2">{t('sensor_offline')}</h3>
+                    <p className="text-amber-600 text-sm">{t('start_flask')}</p>
+                    <button onClick={() => { setLoading(true); fetchData() }} className="mt-4 bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-bold">{t('retry')}</button>
                 </div>
             </div>
         )
@@ -110,12 +113,12 @@ export default function SensorNetworkPage() {
     ]
 
     const allSensors = [...soilSensors, ...weatherSensors, ...cropSensors]
-    const [activeTab, setActiveTab] = useState('all')
+
     const tabs = [
-        { key: 'all', label: 'All Sensors', count: allSensors.length },
-        { key: 'soil', label: 'Soil Probes', count: soilSensors.length },
-        { key: 'weather', label: 'Weather', count: weatherSensors.length },
-        { key: 'crop', label: 'Crop Sensors', count: cropSensors.length },
+        { key: 'all', label: t('all_sensors'), count: allSensors.length },
+        { key: 'soil', label: t('soil_probes'), count: soilSensors.length },
+        { key: 'weather', label: t('weather'), count: weatherSensors.length },
+        { key: 'crop', label: t('crop_sensors'), count: cropSensors.length },
     ]
 
     const displayed = activeTab === 'all' ? allSensors :
@@ -128,10 +131,10 @@ export default function SensorNetworkPage() {
                 {/* Header */}
                 <div className="flex flex-wrap justify-between gap-3 mb-4">
                     <div>
-                        <h1 className="text-slate-900 dark:text-slate-100 text-3xl font-bold leading-tight">Sensor Network Management</h1>
+                        <h1 className="text-slate-900 dark:text-slate-100 text-3xl font-bold leading-tight">{t('sensor_network')}</h1>
                         <p className="text-slate-500 text-sm flex items-center gap-2 mt-1">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            Live data from IoT sensor simulator • Last: {sensorData.timestamp}
+                            {t('live_data_from')} • Last: {sensorData.timestamp}
                         </p>
                     </div>
                 </div>
@@ -160,7 +163,7 @@ export default function SensorNetworkPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Sensor Cards */}
                     <div className="flex flex-col gap-4">
-                        <h2 className="text-lg font-bold">Active Devices</h2>
+                        <h2 className="text-lg font-bold">{t('active_devices')}</h2>
                         {displayed.map((s) => (
                             <div key={s.id} className="flex flex-col p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 hover:border-primary/50 transition-colors">
                                 <div className="flex justify-between items-start mb-3">
@@ -174,7 +177,7 @@ export default function SensorNetworkPage() {
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1 bg-green-100 text-green-800 px-2 py-1 rounded-md text-xs font-bold">
-                                        <span className="material-symbols-outlined text-[14px]">wifi</span> Online
+                                        <span className="material-symbols-outlined text-[14px]">wifi</span> {t('online')}
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-700 pt-3">
@@ -193,9 +196,9 @@ export default function SensorNetworkPage() {
 
                     {/* History Chart Area */}
                     <div className="flex flex-col gap-4">
-                        <h2 className="text-lg font-bold">Historical Data (12h)</h2>
+                        <h2 className="text-lg font-bold">{t('historical_data')}</h2>
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
-                            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">Temperature & Humidity Trend</h3>
+                            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">{t('temp_humidity_trend')}</h3>
                             {history.length > 0 ? (
                                 <div className="space-y-4">
                                     <div className="flex items-end gap-1 h-32">
@@ -212,7 +215,7 @@ export default function SensorNetworkPage() {
                                     </div>
 
                                     <div className="mt-4">
-                                        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">Soil Moisture Trend</h4>
+                                        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">{t('soil_moisture_trend')}</h4>
                                         <div className="flex items-end gap-1 h-32">
                                             {history.slice(-24).map((point, i) => (
                                                 <div key={i} className="flex-1 flex flex-col items-center gap-1" title={`${point.timestamp}: ${point.soil_moisture}%`}>
@@ -228,13 +231,13 @@ export default function SensorNetworkPage() {
                                     </div>
                                 </div>
                             ) : (
-                                <p className="text-slate-400 text-sm text-center py-12">No historical data available</p>
+                                <p className="text-slate-400 text-sm text-center py-12">{t('no_historical')}</p>
                             )}
                         </div>
 
                         {/* NDVI Chart */}
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
-                            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">NDVI History</h3>
+                            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">{t('ndvi_history')}</h3>
                             {history.length > 0 && (
                                 <div>
                                     <div className="flex items-end gap-1 h-24">

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { getDashboardData, getHistoricalData } from '../services/api'
+import { useLang } from '../services/LanguageContext'
 
 export default function DashboardPage() {
+    const { t } = useLang()
     const [data, setData] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -29,7 +31,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-center h-full">
                 <div className="flex flex-col items-center gap-4">
                     <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-                    <p className="text-slate-500">Connecting to AgroVision backend...</p>
+                    <p className="text-slate-500">{t('connecting')}</p>
                 </div>
             </div>
         )
@@ -40,11 +42,11 @@ export default function DashboardPage() {
             <div className="flex items-center justify-center h-full">
                 <div className="bg-rose-50 border border-rose-200 rounded-xl p-8 max-w-md text-center">
                     <span className="material-symbols-outlined text-rose-500 text-4xl mb-4">cloud_off</span>
-                    <h3 className="text-lg font-bold text-rose-800 mb-2">Backend Not Connected</h3>
+                    <h3 className="text-lg font-bold text-rose-800 mb-2">{t('backend_not_connected')}</h3>
                     <p className="text-rose-600 text-sm mb-4">{error}</p>
                     <p className="text-rose-500 text-xs mb-4">Run <code className="bg-rose-100 px-2 py-1 rounded">python app.py</code> in the Makeathon directory</p>
                     <button onClick={() => { setLoading(true); fetchData(); }} className="bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-rose-600">
-                        Retry Connection
+                        {t('retry_connection')}
                     </button>
                 </div>
             </div>
@@ -67,15 +69,15 @@ export default function DashboardPage() {
                 {/* Page Title */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Dashboard Overview</h1>
+                        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">{t('dashboard_overview')}</h1>
                         <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">
-                            Real-time insights • {kpis.zones_monitored} zones monitored • Last updated: {data.timestamp}
+                            {t('real_time_insights')} • {kpis.zones_monitored} {t('zones_monitored')} • {t('last_updated')}: {data.timestamp}
                         </p>
                     </div>
                     <div className="flex gap-3">
                         <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-lg text-sm">
                             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span className="text-slate-700 dark:text-slate-300 font-medium">Live</span>
+                            <span className="text-slate-700 dark:text-slate-300 font-medium">{t('live')}</span>
                         </div>
                     </div>
                 </div>
@@ -88,15 +90,15 @@ export default function DashboardPage() {
                         </div>
                         <div className="flex items-center gap-2 mb-3">
                             <span className="material-symbols-outlined text-primary text-xl">water_drop</span>
-                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">Soil Moisture</h3>
+                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">{t('soil_moisture')}</h3>
                         </div>
                         <div className="flex items-baseline gap-3">
                             <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{soil.moisture}%</span>
                             <span className={`text-xs font-medium px-2 py-0.5 rounded-full flex items-center ${soil.moisture >= 40 && soil.moisture <= 60 ? 'text-emerald-600 bg-emerald-100' : 'text-amber-600 bg-amber-100'}`}>
-                                {soil.moisture >= 40 && soil.moisture <= 60 ? 'Optimal' : 'Check'}
+                                {soil.moisture >= 40 && soil.moisture <= 60 ? t('optimal') : t('check')}
                             </span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-2">Optimal range: 40-60%</p>
+                        <p className="text-xs text-slate-500 mt-2">{t('optimal_range')}: 40-60%</p>
                     </div>
 
                     <div className="flex flex-col p-5 rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm relative overflow-hidden">
@@ -105,15 +107,15 @@ export default function DashboardPage() {
                         </div>
                         <div className="flex items-center gap-2 mb-3">
                             <span className="material-symbols-outlined text-primary text-xl">science</span>
-                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">Soil pH Level</h3>
+                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">{t('soil_ph')}</h3>
                         </div>
                         <div className="flex items-baseline gap-3">
                             <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{soil.ph}</span>
                             <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${soil.ph >= 6.0 && soil.ph <= 7.0 ? 'text-emerald-600 bg-emerald-100' : 'text-rose-600 bg-rose-100'}`}>
-                                {soil.ph >= 6.0 && soil.ph <= 7.0 ? 'Optimal' : soil.ph < 6.0 ? 'Acidic' : 'Alkaline'}
+                                {soil.ph >= 6.0 && soil.ph <= 7.0 ? t('optimal') : soil.ph < 6.0 ? t('acidic') : t('alkaline')}
                             </span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-2">Ideal: 6.0 - 7.0</p>
+                        <p className="text-xs text-slate-500 mt-2">{t('ideal')}: 6.0 - 7.0</p>
                     </div>
 
                     <div className="flex flex-col p-5 rounded-2xl bg-white dark:bg-slate-800/50 border border-primary/10 shadow-sm relative overflow-hidden">
@@ -122,7 +124,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="flex items-center gap-2 mb-3">
                             <span className="material-symbols-outlined text-primary text-xl">grass</span>
-                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">Nitrogen (N)</h3>
+                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">{t('nitrogen')}</h3>
                         </div>
                         <div className="flex items-baseline gap-3">
                             <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{soil.nitrogen} <span className="text-sm font-normal text-slate-400">mg/kg</span></span>
@@ -140,10 +142,10 @@ export default function DashboardPage() {
                         </div>
                         <div className="flex items-center gap-2 mb-3">
                             <span className="material-symbols-outlined text-primary text-xl">eco</span>
-                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">Crop Health</h3>
+                            <h3 className="text-sm font-semibold text-slate-600 dark:text-slate-300">{t('crop_health_label')}</h3>
                         </div>
                         <div className="flex items-baseline gap-3">
-                            <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{crop.overall_health}</span>
+                            <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{t(crop.overall_health)}</span>
                         </div>
                         <p className="text-xs text-slate-500 mt-2">NDVI: {crop.ndvi} | LAI: {crop.lai}</p>
                     </div>
@@ -156,28 +158,28 @@ export default function DashboardPage() {
                         <div className="flex items-center justify-between p-4 border-b border-primary/10">
                             <h3 className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                                 <span className="material-symbols-outlined text-primary">layers</span>
-                                Field Zones ({zones.length})
+                                {t('field_zones')} ({zones.length})
                             </h3>
-                            <span className="text-xs text-slate-500">Total: {kpis.total_area.toFixed(1)} ha</span>
+                            <span className="text-xs text-slate-500">{t('total')}: {kpis.total_area.toFixed(1)} ha</span>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead className="bg-slate-50 dark:bg-slate-800/80">
                                     <tr>
-                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Zone</th>
-                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">NDVI</th>
-                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Health</th>
-                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Moisture</th>
-                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">Next Action</th>
+                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('zone')}</th>
+                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('ndvi')}</th>
+                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('health')}</th>
+                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('moisture')}</th>
+                                        <th className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase">{t('next_action')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                     {zones.map((z) => (
                                         <tr key={z.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30">
                                             <td className="px-4 py-3 font-medium">
-                                                <div className="flex items-center gap-2">
+                                                <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
                                                     <div className="w-3 h-3 rounded-full" style={{ backgroundColor: z.color }} />
-                                                    {z.name}
+                                                    {t(z.name)}
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3 font-bold" style={{ color: z.color }}>{z.ndvi}</td>
@@ -186,10 +188,10 @@ export default function DashboardPage() {
                                                         z.health === 'Good' ? 'bg-lime-100 text-lime-700' :
                                                             z.health === 'Fair' ? 'bg-yellow-100 text-yellow-700' :
                                                                 'bg-rose-100 text-rose-700'
-                                                    }`}>{z.health}</span>
+                                                    }`}>{t(z.health)}</span>
                                             </td>
                                             <td className="px-4 py-3">{z.moisture}%</td>
-                                            <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{z.next_action}</td>
+                                            <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{t(z.next_action)}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -204,7 +206,7 @@ export default function DashboardPage() {
                             <div className="flex items-center justify-between p-4 border-b border-primary/10">
                                 <h3 className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                                     <span className="material-symbols-outlined text-rose-500">warning</span>
-                                    Live Alerts ({alerts.length})
+                                    {t('live_alerts')} ({alerts.length})
                                 </h3>
                             </div>
                             <div className="p-2 space-y-2 max-h-[400px] overflow-y-auto custom-scrollbar">
@@ -214,9 +216,9 @@ export default function DashboardPage() {
                                         <div key={idx} className={`flex items-start gap-3 p-3 rounded-xl ${style.bg} border ${style.border}`}>
                                             <div className={`mt-0.5 size-2 rounded-full ${style.dot} shrink-0`} />
                                             <div className="min-w-0">
-                                                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{alert.icon} {alert.title}</h4>
-                                                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{alert.message}</p>
-                                                <p className="text-xs text-primary font-medium mt-1">→ {alert.action}</p>
+                                                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{alert.icon} {t(alert.title)}</h4>
+                                                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{t(alert.message)}</p>
+                                                <p className="text-xs text-primary font-medium mt-1">→ {t(alert.action)}</p>
                                                 <p className="text-[10px] text-slate-400 mt-1">{alert.time}</p>
                                             </div>
                                         </div>
@@ -230,8 +232,8 @@ export default function DashboardPage() {
                             <div className="p-5">
                                 <div className="flex justify-between items-start mb-4">
                                     <div>
-                                        <h3 className="font-semibold text-slate-900 dark:text-slate-100">Live Weather</h3>
-                                        <p className="text-xs text-slate-500">Sensor readings</p>
+                                        <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t('live_weather')}</h3>
+                                        <p className="text-xs text-slate-500">{t('sensor_readings')}</p>
                                     </div>
                                     <span className="material-symbols-outlined text-4xl text-amber-500">partly_cloudy_day</span>
                                 </div>
@@ -242,19 +244,19 @@ export default function DashboardPage() {
                                 <div className="grid grid-cols-2 gap-3 text-xs">
                                     <div className="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
                                         <span className="material-symbols-outlined text-[16px] text-blue-500">water_drop</span>
-                                        <span className="text-slate-700 dark:text-slate-300">Humidity: {weather.humidity}%</span>
+                                        <span className="text-slate-700 dark:text-slate-300">{t('humidity')}: {weather.humidity}%</span>
                                     </div>
                                     <div className="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
                                         <span className="material-symbols-outlined text-[16px] text-slate-500">air</span>
-                                        <span className="text-slate-700 dark:text-slate-300">Wind: {weather.wind_speed} km/h {weather.wind_direction}</span>
+                                        <span className="text-slate-700 dark:text-slate-300">{t('wind')}: {weather.wind_speed} km/h {weather.wind_direction}</span>
                                     </div>
                                     <div className="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
                                         <span className="material-symbols-outlined text-[16px] text-amber-500">light_mode</span>
-                                        <span className="text-slate-700 dark:text-slate-300">Light: {weather.light_intensity} lux</span>
+                                        <span className="text-slate-700 dark:text-slate-300">{t('light')}: {weather.light_intensity} lux</span>
                                     </div>
                                     <div className="flex items-center gap-2 bg-white/50 dark:bg-slate-700/50 p-2 rounded-lg">
                                         <span className="material-symbols-outlined text-[16px] text-indigo-500">compress</span>
-                                        <span className="text-slate-700 dark:text-slate-300">Pressure: {weather.pressure} hPa</span>
+                                        <span className="text-slate-700 dark:text-slate-300">{t('pressure')}: {weather.pressure} hPa</span>
                                     </div>
                                 </div>
                             </div>
