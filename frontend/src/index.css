@@ -3,9 +3,13 @@
 @tailwind utilities;
 
 body {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
     margin: 0;
     padding: 0;
+}
+
+.font-display {
+    font-family: 'Fraunces', Georgia, serif;
 }
 
 .material-symbols-outlined {
@@ -25,7 +29,7 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #13ec1344;
+    background: #10b98166;
     border-radius: 10px;
 }
 
@@ -36,7 +40,6 @@ body {
     background-position: center;
 }
 
-/* Page transition */
 .page-enter {
     opacity: 0;
     transform: translateY(8px);

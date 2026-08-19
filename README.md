@@ -1,188 +1,121 @@
-# 🌾 AgriPulse AI — Smart Agriculture Platform
+# KRISHI-ANUMAN-X
 
-> **SIH 2025 Problem IDs**: 25010 (Smart Crop Advisory), 25015 (Intelligent Pesticide System), 25030 (AI-Based Crop Recommendation), 25044 (AI-Powered Yield Prediction)
+Spectral super-resolution, Tabular KAN risk prediction, plot-level digital twin, and agentic RAG verification for Indian smallholder farmers — aligned with the Architecture Analysis PDF (SIH 25099).
 
-AI-powered crop monitoring and advisory system that empowers Indian smallholder farmers with **real-time disease detection**, **pest classification**, **smart crop recommendations**, and **actionable farming advice** — in **12 Indian languages**, with **offline-first** capability and **voice interaction** for low-literacy users.
+> We demonstrate the full decision stack end-to-end. **Tabular KAN is LIVE (primary).** HSCNN+/WASSaTT load **trained PyTorch weights** when present (`ai/spectral_ai/*/weights/*.pt`). Agentic RAG uses **neural MiniLM** embeddings (lexical fallback if deps missing). Qwen is LIVE only when an OpenAI-compatible server answers; otherwise offline fallback (`qwen_live: false`). AgriSens RandomForest is **ARCHIVED**.
 
 ---
 
-## 🚀 One-Command Start (Docker)
+## Six-stage pipeline (PDF)
+
+```
+1. Data acquisition (RGB / MSI / weather / soil)
+2. Feature extraction
+   - SSR: HSCNN+ / WASSaTT → 31 bands (400–700 nm)
+   - RGB path → MCARI / VARI (visible; IR-cut blocks NIR)
+   - MSI path → NDVI / NDRE (native NIR)
+   - Bi-LSTM 14-day weather + soil vector
+3. Multimodal late fusion
+4. Tabular KAN predictive risk
+5. Agentic RAG verification + confidence
+6. Digital twin + What-If + Qwen / Bhashini advisory
+```
+
+### Model registry
+
+| Model | Role | Status |
+|-------|------|--------|
+| Tabular KAN (Stage 4) | PRIMARY late-fusion risk predictor | **LIVE** |
+| PlantVillage CNN | RGB leaf disease evidence | **LIVE** if `.pt` loads, else **STUB** |
+| HSCNN+ / WASSaTT | RGB → 31-band SSR | **LIVE** when `weights/*.pt` present |
+| Bi-LSTM (14-day) | Microclimate embedding | **ARCHITECTURE-DEMO** |
+| Multimodal Late Fusion | Spatial + spectral + weather + soil | **ARCHITECTURE-DEMO** |
+| Agentic RAG (MiniLM) | Dense retrieve over `knowledge_base/` | **LIVE** (neural); lexical fallback if needed |
+| Qwen 1.5B FT | Farmer narrative | **LIVE** only if Ollama/vLLM up; else **STUB** / offline |
+| Satellite (simulated) | Scene metadata | **STUB** (Bhuvan not live) |
+| XGBoost (optional) | Future booster slot | **INACTIVE** |
+| RandomForest (AgriSens) | Crop recommend only | **ARCHIVED** — `ai/prediction/_legacy` |
+
+---
+
+## One-command start
 
 ```bash
 docker-compose up --build
 ```
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:5000
 
----
+- Frontend: http://localhost:5173
+- Backend docs: http://localhost:5000/docs
 
-## 🎯 Problem Statement
-
-> 70% of Indian farmers lose 20-40% of their yield to **late disease detection** and **poor advisory access**. Most existing tools require English literacy, internet connectivity, and expensive hardware.
-
-**AgriPulse AI** solves this by providing:
-- 📱 **Mobile-first PWA** that works offline in field conditions
-- 🗣️ **Voice interaction** in 12 Indian languages (Hindi, Tamil, Telugu, Marathi, Bengali, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese)
-- 🤖 **Real AI models** (CNN for disease, ViT for pest, Random Forest for crop recommendation)
-- 💰 **ROI Calculator** showing concrete savings in ₹/acre
-
----
-
-## ✨ Features
-
-### 🔬 AI-Powered Disease Detection
-- **CNN model** trained on PlantVillage dataset (39 disease classes)
-- Upload or photograph a leaf → instant diagnosis + treatment
-- **Grad-CAM heatmap** showing _why_ the AI made its decision (explainability)
-- Confidence score + severity assessment
-
-### 🐛 Pest Classification
-- **Vision Transformer (ViT)** model classifying 40 pest species
-- Lifecycle stage identification + targeted pesticide recommendations
-- Pest-specific prevention strategies from curated database
-
-### 🌱 Smart Crop Recommendation
-- **Random Forest ML model** (AgriSens) for optimal crop selection
-- Inputs: N/P/K levels, temperature, humidity, pH, rainfall
-- Heuristic fallback when model unavailable
-
-### 📊 Vegetation Index Analysis
-- NDVI, GNDVI, NDRE, EVI, LAI, OSAVI calculations
-- Zone-wise health classification with color-coded map
-- Automated recommendations per health threshold
-
-### 🌦️ Weather-Driven Advisory
-- Real-time OpenWeatherMap integration
-- 5-day forecast with farming action items
-- Seasonal calendar (Kharif/Rabi/Zaid) with India-specific activities
-
-### 💰 ROI Calculator
-- Input your farm area + current losses → see savings from early detection
-- Concrete metrics: "Save ₹X/acre on pesticides", "Y% yield improvement"
-- Exportable report for loan/subsidy applications
-
-### 📡 IoT Sensor Monitoring
-- Soil moisture, pH, nitrogen, temperature, humidity tracking
-- Historical data charts with trend analysis
-- Alert system for critical thresholds
-
-### 🗣️ Farmer-Centric UX
-- **12 Indian languages** with real-time switcher
-- **Text-to-Speech** reads advisories aloud
-- **Voice input** for hands-free, low-literacy operation
-- **Offline-first** — works in areas with no internet
-- **Mobile-first (PWA)** — installable on any Android phone
-
----
-
-## 🛠️ Tech Stack
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **Backend** | Flask (Python) | REST API server |
-| **Frontend** | React + Vite + Tailwind CSS | Mobile-first dashboard |
-| **Disease Detection** | PyTorch CNN | 39-class plant disease classification |
-| **Pest Classification** | PyTorch ViT (timm) | 40-species pest identification |
-| **Crop Recommendation** | scikit-learn Random Forest | Optimal crop selection |
-| **Vegetation Analysis** | NumPy | NDVI, EVI, LAI calculations |
-| **Weather** | OpenWeatherMap API | Real-time weather + forecast |
-| **Localization** | Custom i18n + Web Speech API | 12 Indian language support |
-| **Offline** | localStorage + Service Worker | Works without internet |
-| **Deployment** | Docker + Docker Compose | One-command setup |
-
----
-
-## 📁 Project Structure
-
-```
-AgriPulse-AI/
-├── app.py                    # Flask backend (API + AI inference)
-├── config.py                 # Configuration paths
-├── requirements.txt          # Python dependencies
-├── Dockerfile                # Backend container
-├── docker-compose.yml        # Full-stack orchestration
-│
-├── utils/
-│   ├── sensor_simulator.py   # IoT mock data engine
-│   ├── vegetation_index.py   # NDVI/EVI/LAI calculator
-│   ├── weather_advisory.py   # Weather API + farming advisor
-│   └── crop_recommender.py   # Random Forest crop engine
-│
-├── frontend/
-│   ├── Dockerfile            # Frontend container
-│   ├── src/
-│   │   ├── App.jsx           # Route definitions
-│   │   ├── pages/
-│   │   │   ├── DashboardPage.jsx
-│   │   │   ├── DiseaseDetectionPage.jsx
-│   │   │   ├── CropRecommendationPage.jsx
-│   │   │   ├── CropHealthPage.jsx
-│   │   │   ├── PestControlPage.jsx
-│   │   │   ├── SensorNetworkPage.jsx
-│   │   │   ├── FarmerAdvisoryPage.jsx
-│   │   │   ├── YieldPredictionPage.jsx
-│   │   │   ├── ROICalculatorPage.jsx    # ← NEW
-│   │   │   └── ...
-│   │   ├── components/
-│   │   │   └── DashboardLayout.jsx
-│   │   └── services/
-│   │       ├── api.js         # Backend API connector
-│   │       ├── voice.js       # 12-language TTS + STT
-│   │       └── offline.js     # Offline-first cache
-│   └── public/
-│       ├── manifest.json      # PWA manifest
-│       └── sw.js              # Service worker
-│
-├── AgriSens/                 # Crop recommendation model data
-├── Plant-Disease-Detection/  # CNN model + disease CSVs
-├── Pest-Classification-.../  # ViT model + pest database
-└── Precision_Agriculture/    # Additional datasets
-```
-
----
-
-## ⚡ Manual Setup (Without Docker)
-
-### Backend
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux/Mac
-pip install -r requirements.txt
-pip install requests flask-cors scikit-learn
-python app.py
-# → Running at http://localhost:5000
+python -m backend.main   # API
+cd frontend && npm run dev
 ```
 
-### Frontend
+---
+
+## Judge walkthrough (3 minutes)
+
+1. **Dashboard** — Honest registry (KAN **LIVE**, HSCNN+ **ARCHITECTURE-DEMO**, Qwen **STUB** until Ollama). Click **Demo Mode**.
+2. **Farm Map** — Sample RGB → spectrum + **MCARI/VARI** path note (IR-cut / no physical NIR). Optional PlantVillage CNN evidence.
+3. **Zone Monitoring** — Twin + dual-path indices + Bi-LSTM forecast from the **same pipeline run**.
+4. **Risk** — INITIAL (KAN) vs VERIFIED (RAG), confidence, conflict, evidence.
+5. **What-If** — Ranked interventions from Stage 6 (or live Simulate).
+6. **Advisory** — RAG sources + narrative; badge shows **QWEN LIVE** or **QWEN OFFLINE — template fallback**.
+
+### Panel defense (from PDF)
+
+- **NIR on phone?** IR-cut filters block >700 nm. We use MCARI/VARI on SSR visible bands; NDVI/NDRE only on MSI/Sentinel NIR.
+- **Why KAN?** Learnable edge nonlinearities for continuous microclimate × spectral interactions; spatial CNN compresses images first.
+- **False positives?** Agentic RAG checks pathogen rules against 14-day humidity/temp/wetness before alerting.
+
+### Key APIs
+
+- `GET /api/models` · `POST /api/pipeline/run` · `GET /api/pipeline/last`
+- `GET /api/risk` (KAN primary)
+- `GET /api/legacy/recommend-crop` (archived RF only)
+
+See **[FINAL_AUDIT.md](FINAL_AUDIT.md)** for the A–F verification audit.
+
+---
+
+## SSR weight training
+
 ```bash
-cd frontend
-npm install
-npm run dev
-# → Running at http://localhost:5173
+python -m ai.spectral_ai.train_ssr_weights --steps 80
+# → ai/spectral_ai/hscnn_plus/weights/hscnn_plus.pt
+# → ai/spectral_ai/wassatt/weights/wassatt.pt
 ```
 
+Neural RAG uses `sentence-transformers/all-MiniLM-L6-v2` (installed via `requirements.txt`).
+
+## Fine-tune advisory LLM (Unsloth → Hugging Face)
+
+Lightweight **Qwen2.5-1.5B-Instruct** for actionable farmer text:
+
+```bash
+python -m agentic_ai.qwen.finetune.build_dataset
+pip install -r agentic_ai/qwen/finetune/requirements-finetune.txt   # CUDA machine
+python -m agentic_ai.qwen.finetune.train_unsloth --steps 120
+hf auth login
+python -m agentic_ai.qwen.finetune.push_to_hub --repo YOUR_USER/krishi-anuman-qwen-1.5b
+```
+
+Point the app at your served model (see `agentic_ai/qwen/finetune/README.md`):
+
+```env
+QWEN_BASE_URL=http://localhost:11434/v1
+QWEN_MODEL=krishi-qwen-1.5b
+```
+
+Without a reachable server, the pipeline still completes with `qwen_live: false` and a template narrative — the UI must not claim LLM generation.
+
+## License
+
+MIT — see [LICENSE](LICENSE)
+
 ---
 
-## 🌍 Impact Metrics
+## Full build inventory
 
-| Metric | Value |
-|--------|-------|
-| Pesticide cost reduction | **₹1,800–4,500 / acre / season** |
-| Yield improvement (early detection) | **12–20%** |
-| Water savings (precision irrigation) | **25–35%** |
-| Time to diagnosis | **< 5 seconds** (vs. days for lab testing) |
-| Accessibility | **12 Indian languages + voice** |
-| Hardware needed | **Any ₹8,000+ Android phone** |
-
----
-
-## 👥 Team
-
-Built for Smart India Hackathon (SIH) 2025 — 36-hour software edition.
-
----
-
-## 📜 License
-
-MIT License — See [LICENSE](LICENSE)
+See **[BUILD_INVENTORY.md](BUILD_INVENTORY.md)** for a complete list of modules, APIs, UI pages, models, fine-tune status, and what is demo vs production.

@@ -17,7 +17,7 @@ export default function SignUpPage() {
                     <div className="flex items-center justify-center p-2 bg-primary rounded-lg">
                         <span className="material-symbols-outlined text-background-dark" style={{ fontVariationSettings: "'FILL' 1" }}>eco</span>
                     </div>
-                    <h2 className="text-xl font-bold leading-tight tracking-tight">AgriPulse</h2>
+                    <h2 className="text-xl font-bold leading-tight tracking-tight">KRISHI-ANUMAN-X</h2>
                 </Link>
                 <div className="hidden md:flex gap-6 items-center">
                     <a className="text-sm font-medium hover:text-primary transition-colors" href="#">Pricing</a>
@@ -35,7 +35,7 @@ export default function SignUpPage() {
                                 Empower your <span className="text-primary">agricultural</span> future.
                             </h1>
                             <p className="text-lg text-slate-600 dark:text-slate-400 mb-8">
-                                Join thousands of farmers and organizations using AgriPulse to optimize yields and streamline operations.
+                                Join farmers using KRISHI-ANUMAN-X to optimize yields with spectral intelligence and verified advisories.
                             </p>
                             <div className="flex flex-col gap-4">
                                 <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ export default function SignUpPage() {
                     <div className="bg-white dark:bg-slate-900/50 p-8 md:p-10 rounded-3xl shadow-xl shadow-primary/5 border border-primary/10">
                         <div className="mb-8">
                             <h2 className="text-3xl font-bold tracking-tight mb-2">Create Account</h2>
-                            <p className="text-slate-500 dark:text-slate-400">Join the AgriPulse community today</p>
+                            <p className="text-slate-500 dark:text-slate-400">Join the KRISHI-ANUMAN-X community today</p>
                         </div>
 
                         <form className="space-y-5" onSubmit={handleSubmit}>
@@ -165,7 +165,7 @@ export default function SignUpPage() {
             </main>
 
             <footer className="p-6 text-center text-xs text-slate-400 dark:text-slate-600">
-                © 2024 AgriPulse Inc. All rights reserved. Precise agriculture for a sustainable world.
+                © 2026 KRISHI-ANUMAN-X. Precise agriculture for a sustainable world.
             </footer>
         </div>
     )

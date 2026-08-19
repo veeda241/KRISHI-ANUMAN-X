@@ -8,14 +8,15 @@ export default {
     theme: {
         extend: {
             colors: {
-                "primary": "#13ec13",
-                "background-light": "#f6f8f6",
-                "background-dark": "#102210",
-                "warning": "#ffbf00",
-                "danger": "#ef4444",
+                "primary": "#059669",
+                "background-light": "#f4f7f4",
+                "background-dark": "#0c1a12",
+                "warning": "#d97706",
+                "danger": "#e11d48",
             },
             fontFamily: {
-                "display": ["Space Grotesk", "sans-serif"],
+                "sans": ["DM Sans", "system-ui", "sans-serif"],
+                "display": ["Fraunces", "Georgia", "serif"],
             },
             borderRadius: {
                 "DEFAULT": "0.25rem",

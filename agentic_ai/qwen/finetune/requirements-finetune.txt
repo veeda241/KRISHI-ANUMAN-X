@@ -1,0 +1,16 @@
+# Optional GPU stack for fine-tuning (do NOT merge into main API requirements unless needed).
+# Install on a CUDA machine:
+#   pip install -r agentic_ai/qwen/finetune/requirements-finetune.txt
+#
+# Unsloth install tip (pick the wheel matching your torch/CUDA):
+#   https://github.com/unslothai/unsloth
+
+unsloth>=2024.12
+datasets>=2.19.0
+trl>=0.9.0
+transformers>=4.44.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0
+huggingface_hub>=0.24.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0

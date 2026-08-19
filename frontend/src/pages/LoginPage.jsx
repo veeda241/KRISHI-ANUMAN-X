@@ -27,7 +27,7 @@ export default function LoginPage() {
                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-background-dark">
                             <span className="material-symbols-outlined font-bold">potted_plant</span>
                         </div>
-                        <span className="text-2xl font-bold tracking-tight">AgriPulse</span>
+                        <span className="text-2xl font-bold tracking-tight">KRISHI-ANUMAN-X</span>
                     </Link>
                     <div className="max-w-xl">
                         <h1 className="mb-6 text-5xl font-bold leading-tight">
@@ -62,7 +62,7 @@ export default function LoginPage() {
                             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-background-dark">
                                 <span className="material-symbols-outlined font-bold">potted_plant</span>
                             </div>
-                            <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">AgriPulse</span>
+                            <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">KRISHI-ANUMAN-X</span>
                         </Link>
                     </div>
 
@@ -150,12 +150,12 @@ export default function LoginPage() {
                                 className="flex w-full justify-center rounded-xl bg-primary px-4 py-3 text-sm font-bold text-background-dark shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all"
                                 type="submit"
                             >
-                                Sign In to AgriPulse
+                                Sign In to KRISHI-ANUMAN-X
                             </button>
                         </form>
 
                         <p className="text-center text-sm text-slate-600 dark:text-slate-400 mt-6">
-                            New to AgriPulse?{' '}
+                            New to KRISHI-ANUMAN-X?{' '}
                             <Link className="font-semibold text-primary hover:text-primary/80" to="/signup">
                                 Start your 14-day free trial
                             </Link>

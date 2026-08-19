@@ -21,3 +21,21 @@ Thumbs.db
 # Frontend build
 dist/
 build/
+
+# Secrets and local env
+.env
+
+# Training artifacts
+training/checkpoints/*
+!training/checkpoints/.gitkeep
+training/experiments/*
+!training/experiments/.gitkeep
+models/krishi_qwen_ft/
+krishi_qwen_ft/
+*.gguf
+*.crdownload
+
+# Uploads
+data/raw/rgb/*
+!data/raw/rgb/.gitkeep
+static/uploads/

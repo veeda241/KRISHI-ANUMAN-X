@@ -1,5 +1,5 @@
 /**
- * API Service - Connects the React frontend to the Flask backend
+ * API Service - Connects the React frontend to the FastAPI backend
  * All endpoints proxy through Vite dev server to http://localhost:5000
  */
 
@@ -100,4 +100,67 @@ export async function getSeasonalCalendar(month) {
 /** Get crop recommendation based on soil and weather */
 export async function getCropRecommendation(n, p, k, temp, humidity, ph, rainfall) {
     return fetchAPI(`/recommend-crop?n=${n}&p=${p}&k=${k}&temp=${temp}&humidity=${humidity}&ph=${ph}&rainfall=${rainfall}`);
+}
+
+export async function getRisk() {
+    return fetchAPI('/risk');
+}
+
+export async function runSimulation(payload) {
+    return fetchAPI('/simulation', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+}
+
+export async function getOptimization(zoneId) {
+    const params = zoneId ? `?zone_id=${zoneId}` : '';
+    return fetchAPI(`/optimization${params}`);
+}
+
+export async function reconstructSpectrum(payload = {}) {
+    return fetchAPI('/spectral/reconstruct', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+    });
+}
+
+export async function getModels() {
+    return fetchAPI('/models');
+}
+
+export async function getLastPipelineRun() {
+    return fetchAPI('/pipeline/last');
+}
+
+/** Run full KRISHI-ANUMAN-X pipeline. Pass File for RGB or omit for simulated MSI. */
+export async function runPipeline({ file, method = 'hscnn_plus', zoneId, query, featurePath } = {}) {
+    const formData = new FormData();
+    formData.append('method', method);
+    if (zoneId) formData.append('zone_id', zoneId);
+    if (query) formData.append('query', query);
+    if (featurePath) formData.append('feature_path', featurePath);
+    else if (file) formData.append('feature_path', 'rgb_visible');
+    else formData.append('feature_path', 'msi_nir');
+    if (file) formData.append('image', file);
+
+    const res = await fetch(`${API_BASE}/pipeline/run`, {
+        method: 'POST',
+        body: formData,
+    });
+    if (!res.ok) throw new Error(`Pipeline Error: ${res.status}`);
+    const data = await res.json();
+    try {
+        sessionStorage.setItem('krishi_pipeline_run', JSON.stringify(data));
+    } catch { /* quota */ }
+    return data;
+}
+
+export function getCachedPipelineRun() {
+    try {
+        const raw = sessionStorage.getItem('krishi_pipeline_run');
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
 }

@@ -1,0 +1,13 @@
+# Ollama Modelfile for the Unsloth-exported GGUF (edit FROM path after train).
+# Usage:
+#   ollama create krishi-qwen-1.5b -f agentic_ai/qwen/finetune/Modelfile
+#
+# If you exported GGUF under models/krishi_qwen_ft/gguf/, point FROM to that file.
+# Otherwise create from a HF GGUF mirror after push.
+
+FROM ./models/krishi_qwen_ft/gguf/unsloth.Q4_K_M.gguf
+
+PARAMETER temperature 0.2
+PARAMETER num_ctx 2048
+
+SYSTEM """You are KRISHI-ANUMAN-X, an agricultural decision assistant for Indian smallholder farmers. Use retrieved ICAR / government guidance and sensor evidence. Be concrete, local, and safety-first. Never invent pesticide brand doses not present in the context. Prefer cultural and IPM measures first. Always answer: (1) one-line risk (2) specific action with timing window (3) one safety note."""

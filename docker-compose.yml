@@ -1,31 +1,29 @@
-# ──────────────────────────────────────────────────────────────
-# AgriPulse AI — Full Stack (One-Command Start)
-# docker-compose up --build
-# ──────────────────────────────────────────────────────────────
 version: '3.8'
 
 services:
   backend:
     build: .
-    container_name: agripulse-backend
+    container_name: krishi-anuman-backend
     ports:
       - "5000:5000"
     environment:
       - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY:-}
-      - FLASK_ENV=production
+      - QWEN_BASE_URL=${QWEN_BASE_URL:-http://localhost:11434/v1}
+      - QWEN_MODEL=${QWEN_MODEL:-krishi-qwen-1.5b}
+      - QWEN_API_KEY=${QWEN_API_KEY:-local}
+      - HF_TOKEN=${HF_TOKEN:-}
     volumes:
       - ./data:/app/data
-      - ./static/uploads:/app/static/uploads
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/api/sensor-data"]
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
 
   frontend:
     build: ./frontend
-    container_name: agripulse-frontend
+    container_name: krishi-anuman-frontend
     ports:
       - "5173:5173"
     depends_on:

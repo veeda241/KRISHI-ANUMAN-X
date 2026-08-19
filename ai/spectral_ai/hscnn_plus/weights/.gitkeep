@@ -1,0 +1,2 @@
+# Keep empty dirs in git; weight binaries are committed when trained.
+!.gitkeep

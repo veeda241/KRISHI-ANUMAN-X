@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { LANGUAGES, speakText, stopSpeaking, isSpeaking } from '../services/voice'
 import { isOnline } from '../services/offline'
 import { useLang } from '../services/LanguageContext'
+import PipelineStrip from './PipelineStrip'
 
 export default function DashboardLayout() {
     const location = useLocation()
@@ -14,13 +15,11 @@ export default function DashboardLayout() {
 
     const navItems = [
         { path: '/dashboard', icon: 'dashboard', label: t('dashboard') },
-        { path: '/disease-detection', icon: 'search', label: t('disease_scanner') },
-        { path: '/crop-recommendation', icon: 'compost', label: t('smart_crop_check'), highlight: true },
-        { path: '/crop-health', icon: 'monitoring', label: t('crop_health') },
-        { path: '/pest-control', icon: 'bug_report', label: t('pest_control'), badge: 3 },
-        { path: '/sensors', icon: 'sensors', label: t('sensors') },
-        { path: '/yield-prediction', icon: 'trending_up', label: t('yield_profit') },
-        { path: '/roi-calculator', icon: 'calculate', label: t('roi_calculator') }
+        { path: '/farm-map', icon: 'map', label: 'Farm Map' },
+        { path: '/zone-monitoring', icon: 'monitoring', label: 'Zone Monitor' },
+        { path: '/risk', icon: 'warning', label: 'Risk View' },
+        { path: '/what-if', icon: 'science', label: 'What-If' },
+        { path: '/advisory', icon: 'campaign', label: 'Advisory', highlight: true },
     ]
 
     const bottomNav = [
@@ -70,8 +69,8 @@ export default function DashboardLayout() {
                         <span className="material-symbols-outlined text-3xl">agriculture</span>
                     </div>
                     {sidebarOpen && (
-                        <h2 className="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight tracking-tight">
-                            AgriPulse AI
+                        <h2 className="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight font-display">
+                            KRISHI-ANUMAN-X
                         </h2>
                     )}
                 </div>
@@ -101,11 +100,11 @@ export default function DashboardLayout() {
                                     key={item.path}
                                     to={item.path}
                                     className={({ isActive }) =>
-                                        `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${isActive
-                                            ? 'bg-primary text-slate-900 font-medium'
+                                        `flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors ${isActive
+                                            ? 'bg-primary text-white font-semibold shadow-sm shadow-emerald-700/20'
                                             : item.highlight
-                                                ? 'bg-primary/5 text-primary font-bold border border-primary/20 hover:bg-primary/10'
-                                                : 'text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100'
+                                                ? 'bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/80 hover:bg-emerald-100'
+                                                : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-900'
                                         }`
                                     }
                                 >
@@ -127,7 +126,7 @@ export default function DashboardLayout() {
                     <div className="flex flex-col gap-4 mt-8 border-t border-primary/20 pt-4">
                         <NavLink
                             to="/dashboard"
-                            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg h-10 bg-primary text-slate-900 text-sm font-bold shadow-sm hover:bg-primary/90 transition-colors"
+                            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl h-10 bg-primary text-white text-sm font-bold shadow-sm hover:bg-emerald-700 transition-colors"
                         >
                             <span className="material-symbols-outlined text-[20px]">add</span>
                             {sidebarOpen && <span>{t('add_new_field')}</span>}
@@ -181,47 +180,49 @@ export default function DashboardLayout() {
                     </div>
                 </header>
 
+                <PipelineStrip />
+
                 {/* Page Content */}
                 <div className="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark custom-scrollbar">
                     <Outlet />
                 </div>
 
-                {/* Global Bottom Action Bar (One-Handed Operation) */}
-                <div className="bg-white dark:bg-slate-900 border-t-2 border-slate-200 dark:border-slate-800 px-4 py-3 shadow-2xl shrink-0 z-50">
-                    <div className="grid grid-cols-4 gap-2 max-w-4xl mx-auto w-full">
+                {/* Global Bottom Action Bar — single instance (pages must not duplicate) */}
+                <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-emerald-900/10 px-4 py-2.5 shrink-0 z-40">
+                    <div className="grid grid-cols-4 gap-2 max-w-3xl mx-auto w-full">
                         <button onClick={handleSpeakAll}
-                            className={`min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold active:scale-90 transition-transform ${speaking ? 'bg-red-500 text-white animate-pulse' : 'bg-primary/10 text-primary'}`}>
-                            <span className="material-symbols-outlined text-xl">{speaking ? 'stop' : 'record_voice_over'}</span>
+                            className={`min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition ${speaking ? 'bg-rose-500 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}>
+                            <span className="material-symbols-outlined text-[22px]">{speaking ? 'stop' : 'record_voice_over'}</span>
                             {speaking ? t('stop_speaking') : t('speak')}
                         </button>
                         <div className="relative flex justify-center">
                             <button onClick={() => setShowLangPicker(!showLangPicker)}
-                                className="w-full min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform">
-                                <span className="text-xl">{LANGUAGES.find(l => l.code === lang)?.flag || '🌐'}</span>
+                                className="w-full min-h-[48px] rounded-2xl bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 transition">
+                                <span className="text-lg leading-none">{LANGUAGES.find(l => l.code === lang)?.flag || '🌐'}</span>
                                 {t('language')}
                             </button>
                             {showLangPicker && (
-                                <div className="absolute bottom-[110%] left-0 sm:left-auto sm:right-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-[100] py-2 w-56 max-h-80 overflow-y-auto">
+                                <div className="absolute bottom-[110%] left-0 sm:left-auto sm:right-0 bg-white border border-slate-200 rounded-2xl shadow-xl z-[100] py-2 w-56 max-h-80 overflow-y-auto">
                                     {LANGUAGES.map(l => (
                                         <button key={l.code} onClick={() => changeLang(l.code)}
-                                            className={`w-full text-left px-4 py-3 text-sm flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 min-h-[44px] ${lang === l.code ? 'bg-primary/10 font-bold' : ''}`}>
+                                            className={`w-full text-left px-4 py-3 text-sm flex items-center gap-3 hover:bg-emerald-50 min-h-[44px] ${lang === l.code ? 'bg-emerald-50 font-bold' : ''}`}>
                                             <span className="text-lg">{l.flag}</span>
                                             <span>{l.label}</span>
-                                            {lang === l.code && <span className="ml-auto text-primary">✓</span>}
+                                            {lang === l.code && <span className="ml-auto text-emerald-600">✓</span>}
                                         </button>
                                     ))}
                                 </div>
                             )}
                         </div>
                         <button onClick={() => window.location.reload()}
-                            className="min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform">
-                            <span className="material-symbols-outlined text-xl">refresh</span>
+                            className="min-h-[48px] rounded-2xl bg-slate-50 hover:bg-slate-100 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 transition">
+                            <span className="material-symbols-outlined text-[22px]">refresh</span>
                             {t('refresh')}
                         </button>
-                        <button className="min-h-[52px] rounded-xl bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-600 dark:text-slate-300 active:scale-90 transition-transform relative">
-                            <span className="material-symbols-outlined text-xl">{online ? 'wifi' : 'wifi_off'}</span>
+                        <button className="min-h-[48px] rounded-2xl bg-slate-50 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-600 relative">
+                            <span className="material-symbols-outlined text-[22px]">{online ? 'wifi' : 'wifi_off'}</span>
                             {online ? t('online') : t('offline')}
-                            <span className={`absolute top-1 right-1 w-2 h-2 rounded-full ${online ? 'bg-green-500' : 'bg-red-500'}`} />
+                            <span className={`absolute top-1.5 right-3 w-2 h-2 rounded-full ${online ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                         </button>
                     </div>
                 </div>

@@ -9,7 +9,7 @@ export default function LandingPage() {
                     <svg className="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M19,15C19,13.34 17.66,12 16,12H13V11H16V9H13V8H11V11H8C6.34,11 5,12.34 5,14V17H19V15M3,17H21V19H3V17M12,2C6.48,2 2,6.48 2,12V15H4V12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12V15H22V12C22,6.48 17.52,2 12,2Z" />
                     </svg>
-                    <span className="text-xl font-bold tracking-tight">AgriPulse AI</span>
+                    <span className="text-xl font-bold tracking-tight">KRISHI-ANUMAN-X</span>
                 </div>
                 <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
                     <a className="hover:text-primary transition-colors" href="#features">Features</a>
@@ -64,64 +64,38 @@ export default function LandingPage() {
                     Actionable Insights from the Sky to the Soil
                 </h2>
                 <p className="text-slate-500 text-lg leading-relaxed">
-                    Discover how AgriPulse AI transforms agricultural monitoring with cutting-edge machine learning and satellite imagery.
+                    Discover how KRISHI-ANUMAN-X transforms farm monitoring with spectral AI, a digital twin, and verified advisories.
                 </p>
             </section>
 
             {/* Features Grid */}
             <section className="max-w-7xl mx-auto px-6 pb-24">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {/* Card 1: Crop Health */}
                     <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="rounded-xl overflow-hidden mb-6 h-48">
-                            <img
-                                alt="Real-time Crop Health Map"
-                                className="w-full h-full object-cover"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD18O_4gRBA4C4uBwcMwv9cuWTjxDDowCfRPNmCrVOdc25EfjQC9b6jf0bXxJMB4xuts8UH01A1OyCT5MTkza2BlJVqxv9izLcXSKFoSQCd0Po2nzvDFoJ1ypKTwnEew8jtCt-QDZ3jnGq3oiGOHibJnRWB_mMl_pjZLA978F4q_56Zr8WPUyDs0egaBOAmLmP0imxEphDayy3bmLwBGCzNdbZoyaGj6SnmItZu9vOJVsckV7NRmBYW67o5oQPBJ99SpJHpEusXM14"
-                            />
-                        </div>
                         <div className="flex items-center gap-2 mb-3">
-                            <span className="material-symbols-outlined text-primary">eco</span>
-                            <h3 className="font-bold text-xl">Real-time Crop Health</h3>
+                            <span className="material-symbols-outlined text-primary">map</span>
+                            <h3 className="font-bold text-xl">Farm Map</h3>
                         </div>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Monitor crop vitality continuously using advanced NDVI mapping technology. Identify stress early and intervene precisely where needed.
+                            Digital-twin view of every zone with NDVI, moisture, and next actions.
                         </p>
                     </div>
-
-                    {/* Card 2: Soil Analysis */}
                     <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="rounded-xl overflow-hidden mb-6 h-48">
-                            <img
-                                alt="Soil Condition Analysis"
-                                className="w-full h-full object-cover"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl32PIOa5g_Lky3p5X9oQqROKeVgtZf7i7OIjdcAXSumMBudGOTbW3NQyo7vt0p-XnJqxwY395fw2qRth0kv99_WIidTyCQ3X_C62t-XT6ynlFjPxpB76qjMfy1ddOS5LhFTZfrnRC2FDUenzPjItNsMS_1ZAygqMXfWu0h3KstbcYxo6xBlHb4TdOj-4L_Meu_gr2emQT4AoEF_j_LBNCmiVtdbZOODMlRwKrraPKaOVbnRTge00qeMzTsY9atNxwNajAPfO_R14"
-                            />
-                        </div>
                         <div className="flex items-center gap-2 mb-3">
-                            <span className="material-symbols-outlined text-primary">science</span>
-                            <h3 className="font-bold text-xl">Soil Condition Analysis</h3>
+                            <span className="material-symbols-outlined text-primary">monitoring</span>
+                            <h3 className="font-bold text-xl">Zone Monitoring</h3>
                         </div>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Analyze moisture levels, nutrient content, and overall soil health indicators to optimize your fertilization and irrigation schedules.
+                            Spectral indices and soil nutrients tracked per management zone.
                         </p>
                     </div>
-
-                    {/* Card 3: Pest Risk */}
                     <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="rounded-xl overflow-hidden mb-6 h-48">
-                            <img
-                                alt="Pest Risk Prediction"
-                                className="w-full h-full object-cover"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVNe24tV2HPVACrHmgIKdoPY6RCbd3PvSCK7NR2YeTNebI-ocm6dqlXQ95MFtQugKU0DgggZSgVjkmth6pLfLiRnldkXq_NWR_o_p_7GWR4xERaW3rm6q7mhI5ECsyBqK2CDQxkI347Y1fG1qz1rNigNCaMBrxrg5PvnEW10xzKd1Tm7TAug5VyYCPolQ0eT7_2oZpB0Ak5jdguC7s9YKrtdZVOWnoUMBPzkeSYIOaO_ZPJTbhtILhhKJ4VkedJ_BSQqheKlHximY"
-                            />
-                        </div>
                         <div className="flex items-center gap-2 mb-3">
-                            <span className="material-symbols-outlined text-primary">pest_control</span>
-                            <h3 className="font-bold text-xl">AI Pest Risk Prediction</h3>
+                            <span className="material-symbols-outlined text-primary">campaign</span>
+                            <h3 className="font-bold text-xl">Verified Advisory</h3>
                         </div>
                         <p className="text-slate-500 text-sm leading-relaxed">
-                            Predict and prevent pest outbreaks before they happen. Our machine learning models analyze weather and historical data to forecast risks.
+                            Agentic RAG advisories with risk, what-if simulation, and intervention ranking.
                         </p>
                     </div>
                 </div>
@@ -137,7 +111,7 @@ export default function LandingPage() {
                         Ready to transform your farming operations?
                     </h2>
                     <p className="text-slate-600 text-lg md:text-xl mb-10 max-w-3xl leading-relaxed">
-                        Join thousands of forward-thinking farmers and agronomists using AgriPulse AI to maximize their yields, reduce costs, and minimize environmental risks.
+                        Join farmers using KRISHI-ANUMAN-X to monitor fields, simulate interventions, and act on verified advisories.
                     </p>
                     <Link
                         to="/signup"
@@ -159,7 +133,7 @@ export default function LandingPage() {
                     </div>
                     <div className="flex items-center gap-2 text-slate-400 text-sm">
                         <span className="material-symbols-outlined text-primary">agriculture</span>
-                        <span>© 2024 AgriPulse AI. All rights reserved.</span>
+                        <span>© 2026 KRISHI-ANUMAN-X. All rights reserved.</span>
                     </div>
                 </div>
             </footer>

@@ -1,0 +1,2 @@
+-- KRISHI-ANUMAN-X initial schema
+CREATE EXTENSION IF NOT EXISTS postgis;

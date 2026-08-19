@@ -1,35 +1,27 @@
-# ──────────────────────────────────────────────────────────────
-# AgriPulse AI — Backend (Flask + PyTorch)
-# ──────────────────────────────────────────────────────────────
 FROM python:3.10-slim
 
 WORKDIR /app
 
-# Install system dependencies for OpenCV
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1-mesa-glx libglib2.0-0 && \
+    libgl1-mesa-glx libglib2.0-0 curl && \
     rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && \
-    pip install --no-cache-dir requests flask-cors scikit-learn gunicorn
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY app.py config.py ./
-COPY utils/ ./utils/
-COPY templates/ ./templates/
-COPY static/ ./static/
-
-# Copy sub-projects (models, data, CSVs)
+COPY backend/ ./backend/
+COPY ai/ ./ai/
+COPY digital_twin/ ./digital_twin/
+COPY agentic_ai/ ./agentic_ai/
+COPY simulation/ ./simulation/
+COPY optimization/ ./optimization/
+COPY knowledge_base/ ./knowledge_base/
 COPY AgriSens/ ./AgriSens/
 COPY Plant-Disease-Detection/ ./Plant-Disease-Detection/
 COPY Pest-Classification-and-Detection-System-using-Deep-Learning/ ./Pest-Classification-and-Detection-System-using-Deep-Learning/
 
-# Create required directories
-RUN mkdir -p static/uploads data
+RUN mkdir -p data/raw/rgb data/processed static/uploads
 
 EXPOSE 5000
 
-# Run with gunicorn for production
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "app:app"]
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "5000"]
