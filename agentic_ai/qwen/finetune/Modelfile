@@ -1,11 +1,12 @@
-# Ollama Modelfile for the Unsloth-exported GGUF (edit FROM path after train).
+# Ollama Modelfile for the Unsloth-exported GGUF.
 # Usage:
+#   python -m agentic_ai.qwen.finetune.export_gguf   # generate GGUF first
 #   ollama create krishi-qwen-1.5b -f agentic_ai/qwen/finetune/Modelfile
 #
-# If you exported GGUF under models/krishi_qwen_ft/gguf/, point FROM to that file.
+# If you exported GGUF under krishi_qwen_ft/gguf/, point FROM to that file.
 # Otherwise create from a HF GGUF mirror after push.
 
-FROM ./models/krishi_qwen_ft/gguf/unsloth.Q4_K_M.gguf
+FROM ./krishi_qwen_ft/gguf/unsloth.Q4_K_M.gguf
 
 PARAMETER temperature 0.2
 PARAMETER num_ctx 2048

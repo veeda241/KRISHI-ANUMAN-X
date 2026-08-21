@@ -4,9 +4,9 @@ from datetime import datetime
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from ai.models.pest.predictor import pest_engine
-from ai.multimodal.fusion import fuse_modalities
+from ai.multimodal.fusion import fuse_modalities, multimodal_status
 from ai.prediction.kan_model import kan_model
-from ai.temporal.forecasting import forecast_ndvi
+from ai.temporal.forecasting import cnn_lstm_status, forecast_ndvi
 from backend.config import UPLOAD_FOLDER
 from digital_twin.state_updater import twin
 
@@ -36,15 +36,19 @@ def risk():
         n=float(soil.get("nitrogen", 40)),
     )
     forecast = forecast_ndvi(twin.historical(hours=48), horizon=7, weather=weather)
+    mm_st = multimodal_status()
+    cl_st = cnn_lstm_status()
+    mm_status = "LIVE" if mm_st.get("loaded") else "ARCHITECTURE-DEMO"
+    cl_status = "LIVE" if cl_st.get("loaded") else "ARCHITECTURE-DEMO"
     return {
         **kan_risk,
         "fusion": fusion,
         "kan_yield_t_ha": kan_yield,
         "forecast": forecast,
         "models": [
-            {"id": "multimodal_fusion", "name": "Multimodal Late Fusion", "status": "demo_engine"},
+            {"id": "multimodal_fusion", "name": "Multimodal Late Fusion", "status": mm_status, "backend": mm_st.get("backend")},
             {"id": "kan", "name": "Tabular KAN (Stage 4)", "status": "demo_engine"},
-            {"id": "bilstm", "name": "Bi-LSTM (14-day weather)", "status": "demo_engine"},
+            {"id": "bilstm", "name": "CNN-BiLSTM (14-day weather)" if cl_st.get("loaded") else "Bi-LSTM (14-day weather)", "status": cl_status, "backend": cl_st.get("backend")},
         ],
         "drivers": {
             "spectral": crop.get("ndvi"),

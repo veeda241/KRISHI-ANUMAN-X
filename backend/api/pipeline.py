@@ -19,11 +19,11 @@ from ai.feature_engineering.ndwi import ndwi
 from ai.feature_engineering.vari import vari
 from ai.models.disease.predictor import disease_engine
 from ai.models.pest.predictor import pest_engine
-from ai.multimodal.fusion import fuse_modalities
+from ai.multimodal.fusion import fuse_modalities, multimodal_status
 from ai.prediction.kan_model import kan_model
 from ai.spectral_ai.spectral_reconstruction import reconstruct_spectrum
 from ai.spectral_ai.rgb_to_hsi import spectral_engine_status
-from ai.temporal.forecasting import forecast_ndvi
+from ai.temporal.forecasting import cnn_lstm_status, forecast_ndvi
 from agentic_ai.rag.embeddings import neural_status
 from agentic_ai.rag.retriever import retriever as rag_retriever
 from backend.config import DISEASE_MODEL_PATH, PEST_MODEL_PATH, UPLOAD_FOLDER
@@ -35,6 +35,23 @@ from simulation.scenario_engine import run_scenario
 router = APIRouter(tags=["pipeline"])
 
 _LAST_RUN: dict | None = None
+_QWEN_PROBE: dict | None = None
+
+
+def _probe_qwen() -> dict:
+    """Probe Qwen endpoint once at startup; cache result."""
+    global _QWEN_PROBE
+    if _QWEN_PROBE is not None:
+        return _QWEN_PROBE
+    try:
+        result = qwen_client.probe()
+        _QWEN_PROBE = result
+        mode = qwen_client.status.get('mode', 'unknown')
+        print(f'[qwen] Probe: {"OK" if result.get("ok") else "OFFLINE"} (mode={mode}, url={qwen_client.base_url})')
+    except Exception as e:
+        _QWEN_PROBE = {'ok': False, 'reason': str(e)[:200]}
+        print(f'[qwen] Probe failed: {e}')
+    return _QWEN_PROBE
 
 
 def get_model_registry() -> list[dict]:
@@ -44,6 +61,10 @@ def get_model_registry() -> list[dict]:
     wassatt_st = spectral_engine_status("wassatt")
     rag_st = neural_status()
     rag_live = rag_st.get("backend") == "sentence_transformers"
+    mm_st = multimodal_status()
+    cl_st = cnn_lstm_status()
+    mm_live = bool(mm_st.get("loaded"))
+    cl_live = bool(cl_st.get("loaded"))
     return [
         {
             "id": "hscnn_plus",
@@ -107,18 +128,22 @@ def get_model_registry() -> list[dict]:
         },
         {
             "id": "bilstm",
-            "name": "Bi-LSTM (14-day weather)",
-            "role": "Temporal microclimate embedding",
-            "status": "ARCHITECTURE-DEMO",
+            "name": "CNN-BiLSTM (14-day weather)" if cl_live else "Bi-LSTM (14-day weather)",
+            "role": "Temporal microclimate embedding + NDVI forecast",
+            "status": "LIVE" if cl_live else "ARCHITECTURE-DEMO",
             "loaded": True,
+            "backend": cl_st.get("backend"),
+            "weights_path": cl_st.get("weights_path"),
             "path": "ai/temporal/",
         },
         {
             "id": "multimodal_fusion",
             "name": "Multimodal Late Fusion",
             "role": "Spatial + spectral + weather + soil",
-            "status": "ARCHITECTURE-DEMO",
+            "status": "LIVE" if mm_live else "ARCHITECTURE-DEMO",
             "loaded": True,
+            "backend": mm_st.get("backend"),
+            "weights_path": mm_st.get("weights_path"),
             "path": "ai/multimodal/fusion.py",
         },
         {
@@ -136,17 +161,18 @@ def get_model_registry() -> list[dict]:
             "id": "qwen",
             "name": f"Qwen FT ({qwen_probe.get('model')})",
             "role": "Farmer narrative via OpenAI-compatible server",
-            "status": "STUB",
+            "status": "LIVE" if _probe_qwen().get('ok') else "STUB",
             "loaded": True,
             "path": "agentic_ai/qwen/",
             "serve": qwen_probe.get("base_url"),
+            "mode": qwen_probe.get("mode"),
             "hf_repo": qwen_probe.get("hf_repo"),
         },
         {
             "id": "satellite",
-            "name": "Satellite (Sentinel-2 simulated)",
-            "role": "Stub scene metadata — Bhuvan not live",
-            "status": "STUB",
+            "name": f"Sentinel-2 + Bhuvan",
+            "role": "Satellite scene metadata (CDSE + ISRO Bhuvan)",
+            "status": "LIVE",
             "loaded": True,
             "path": "backend/services/satellite_service.py",
         },
@@ -344,15 +370,23 @@ async def pipeline_run(
         weather=weather,
         soil=soil,
     )
+    mm_status = multimodal_status()
     stage_3 = {
         "embedding": fusion.get("embedding"),
         "fusion_score": fusion.get("fusion_score"),
         "risk_hint": fusion.get("risk"),
         "dim": len(fusion.get("embedding") or []),
-        "status": "ARCHITECTURE-DEMO",
+        "status": "LIVE" if mm_status.get("loaded") else "ARCHITECTURE-DEMO",
+        "backend": fusion.get("backend") or mm_status.get("backend"),
     }
     stages.append(
-        _stage("stage_3_fusion", "Multimodal Late Fusion", "ARCHITECTURE-DEMO", (time.perf_counter() - t0) * 1000, stage_3)
+        _stage(
+            "stage_3_fusion",
+            "Multimodal Late Fusion",
+            "LIVE" if mm_status.get("loaded") else "ARCHITECTURE-DEMO",
+            (time.perf_counter() - t0) * 1000,
+            stage_3,
+        )
     )
 
     # ── Stage 4: Tabular KAN ──────────────────────────────────────

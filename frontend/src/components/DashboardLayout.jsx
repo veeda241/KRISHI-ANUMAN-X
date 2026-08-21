@@ -23,7 +23,7 @@ export default function DashboardLayout() {
     ]
 
     const bottomNav = [
-        { path: '#', icon: 'settings', label: t('settings') },
+        { path: '/settings', icon: 'settings', label: t('settings') },
         { path: '#', icon: 'help', label: t('support') },
     ]
 
@@ -133,14 +133,19 @@ export default function DashboardLayout() {
                         </NavLink>
                         <nav className="flex flex-col gap-1">
                             {bottomNav.map((item, idx) => (
-                                <a
+                                <NavLink
                                     key={idx}
-                                    href={item.path}
-                                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                                    to={item.path}
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${isActive
+                                            ? 'bg-primary/10 text-primary font-semibold'
+                                            : 'text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-slate-900 dark:hover:text-slate-100'
+                                        }`
+                                    }
                                 >
                                     <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
                                     {sidebarOpen && <span className="text-sm">{item.label}</span>}
-                                </a>
+                                </NavLink>
                             ))}
                         </nav>
                     </div>

@@ -31,8 +31,9 @@ OPENWEATHER_API_KEY = os.environ.get("OPENWEATHER_API_KEY", "")
 BHASHINI_API_KEY = os.environ.get("BHASHINI_API_KEY", "")
 QWEN_BASE_URL = os.environ.get("QWEN_BASE_URL", "http://localhost:11434/v1")
 # Prefer fine-tuned lightweight tag after Unsloth+Ollama; fall back to base Qwen.
-QWEN_MODEL = os.environ.get("QWEN_MODEL", "krishi-qwen-1.5b")
+QWEN_MODEL = os.environ.get("QWEN_MODEL", "qwen2.5:1.5b")
 QWEN_API_KEY = os.environ.get("QWEN_API_KEY") or os.environ.get("HF_TOKEN", "local")
+COPERNICUS_TOKEN = os.environ.get("COPERNICUS_TOKEN", "")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(os.path.join(BASE_DIR, "data", "processed"), exist_ok=True)

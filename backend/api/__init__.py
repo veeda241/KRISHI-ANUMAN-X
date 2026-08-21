@@ -6,10 +6,12 @@ from . import (
     farms,
     images,
     legacy,
+    satellite_api,
     pipeline,
     predictions,
     simulation,
     spectral,
+    tts_api,
     weather,
     zones,
 )
@@ -26,3 +28,5 @@ api_router.include_router(simulation.router)
 api_router.include_router(advisory.router)
 api_router.include_router(pipeline.router)
 api_router.include_router(legacy.router)
+api_router.include_router(satellite_api.router)
+api_router.include_router(tts_api.router)

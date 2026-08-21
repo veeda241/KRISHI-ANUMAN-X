@@ -9,6 +9,7 @@ import ZoneMonitoringPage from './zone-monitoring/ZoneMonitoringPage'
 import RiskVisualizationPage from './risk-visualization/RiskVisualizationPage'
 import WhatIfPage from './what-if/WhatIfPage'
 import FarmerAdvisoryPage from './advisory/FarmerAdvisoryPage'
+import SettingsPage from './settings/SettingsPage'
 
 function App() {
     return (
@@ -24,6 +25,7 @@ function App() {
                 <Route path="/risk" element={<RiskVisualizationPage />} />
                 <Route path="/what-if" element={<WhatIfPage />} />
                 <Route path="/advisory" element={<FarmerAdvisoryPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/dashboard" replace />} />

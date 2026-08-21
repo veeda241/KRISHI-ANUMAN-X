@@ -1,0 +1,18 @@
+{
+  "name": "krishi-anuman-x",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spectral super-resolution, Tabular KAN risk prediction, plot-level digital twin, and agentic RAG verification.",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 5000",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "install:all": "npm install && npm --prefix frontend install && pip install -r requirements.txt",
+    "download:qwen": "python scripts/download_qwen.py",
+    "download:qwen:lora": "python scripts/download_qwen.py --lora-only",
+    "start": "concurrently -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
